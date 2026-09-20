@@ -1,6 +1,6 @@
 # Whisker Pod v2 — hardware and firmware design specification
 
-**Revision:** 2.4, 2026-09-20 — component list promoted to Section 1
+**Revision:** 2.5, 2026-09-20 — TSOP38238 selected for increased IR sensitivity
 
 **Purpose:** Design handoff for a compact Muse S Athena synchronization and environmental-recording accessory.
 
@@ -14,7 +14,7 @@
 |---|---|---|---|
 | Microcontroller | STM32L452CEU6 | Cortex-M4F, 80 MHz, 512 KiB flash, 160 KiB SRAM, SAI/I²S, USB FS, DAC, SPI, UFQFPN48; no TrustZone; qty 1 | [C222355](https://www.lcsc.com/product-detail/C222355.html) |
 | SPI NAND flash | W25N04KVZEIR | 4 Gbit / 512 MiB, 3.3 V, standard/dual/quad SPI, on-die ECC, WSON8; qty 2 | [C5342170](https://www.lcsc.com/product-detail/C5342170.html) |
-| IR receiver | TSSP4038 | Integrated fixed-gain 38 kHz, approximately 940 nm, active-low output, 2.0–5.5 V; qty 1 | [C143753](https://www.lcsc.com/product-detail/C143753.html) |
+| IR receiver | TSOP38238 | Integrated 38 kHz receiver with legacy AGC2, approximately 950 nm peak sensitivity, active-low output, 2.0–5.5 V; qty 1 | [C141632](https://www.lcsc.com/product-detail/C141632.html) |
 | Digital microphone | ICS-43434 | I²S output, 24-bit source converted to stored 16-bit PCM, supports 32 kHz operation; qty 1; discontinued but acceptable for prototype fleet | [C5656610](https://www.lcsc.com/product-detail/C5656610.html) |
 | Gas/environment sensor | BME688 | I²C, gas resistance plus temperature, humidity and pressure; 1 Hz configured measurement; qty 1 | [C3664478](https://www.lcsc.com/product-detail/C3664478.html) |
 | Ambient-light sensor | VEML6030 | I²C, 16-bit ambient-light measurement; 1 Hz reading; qty 1 | [C132182](https://www.lcsc.com/product-detail/C132182.html) |
@@ -54,7 +54,7 @@ Deliverable scope is this specification. Central-station waveform requirements a
 
 ```mermaid
 flowchart LR
-    IR[38 kHz modulated IR station] --> RX[TSSP4038 integrated receiver]
+    IR[38 kHz modulated IR station] --> RX[TSOP38238 integrated receiver]
     RX --> CAP[Hardware timer capture]
     CAP --> MCU[STM32L452 Cortex-M4]
     MIC[Digital microphone] -->|SAI + DMA| MCU
@@ -129,19 +129,21 @@ Follow ST's [STM32L4 hardware guide AN4555](https://www.st.com/resource/en/appli
 
 ### 5.1 Optical receiver and transmitter contract
 
-Use **Vishay TSSP4038**, an integrated 38 kHz IR receiver, connected directly to STM32 timer capture. It contains the photodetector, amplifier, band-pass filter and demodulator. No external photodiode, transimpedance amplifier or comparator is fitted. Its active-low output timestamps burst detection; event-ID decoding remains MCU work. [Vishay TSSP4038 datasheet](https://www.vishay.com/docs/82458/tssp40.pdf)
+Use **Vishay TSOP38238**, an integrated 38 kHz IR receiver, connected directly to STM32 timer capture. It contains the photodetector, preamplifier, band-pass filter, demodulator and AGC2 control. No external photodiode, transimpedance amplifier or comparator is fitted. Its active-low output timestamps burst detection; event-ID decoding remains MCU work. [Vishay TSOP38238 datasheet](https://www.vishay.com/docs/82491/tsop382.pdf)
 
-This fixed-gain sensor receiver is a better starting point than a general remote-control AGC receiver for repeatable timing. An integrated receiver's nonzero detection delay is not itself a synchronization failure: calibrate stable delay and test residual variation. The previous discrete circuit was unnecessary as the default before proving an integrated receiver inadequate. [Vishay fixed-gain receiver guidance](https://www.vishay.com/docs/82904/irreceiversprecencesensorapps.pdf)
+The TSOP38238 is selected for its greater sensitivity and link margin. Its datasheet gives approximately 0.08–0.12 mW/m² typical minimum irradiance for common codes, compared with 0.4 mW/m² for the previous TSSP4038 candidate under its test conditions. Those figures are not directly guaranteed range for this station, but they justify qualifying the TSOP38238 as the baseline for the 5 m deployment.
 
-Keep the receiver powered while armed. Provide local 100 nF and 4.7 µF decoupling and a series-supply resistor footprint; start at 100 Ω and verify supply minimum during load/noise testing. Capture the falling output edge as the event timestamp and rising edge for width validation. Account for module delay: the datasheet's illustrated 7/f0 to 13/f0 interval is about **184–342 µs at 38 kHz under its test conditions**, not a guaranteed fleet-wide residual. A 100 µs residual allocation still requires calibration/qualification. Do not subtract one typical delay and declare sub-millisecond EEG accuracy.
+The AGC2 stage makes receiver threshold and first-edge timing dependent on ambient IR, signal level and recent optical history. Deterministic delay can be calibrated, but AGC-dependent residual variation cannot be assumed away. Qualification must sweep distance, angle, transmitter power, sunlight and artificial-light interference, and must include preceding valid, invalid and interfering bursts. The choice is accepted only if the complete fleet still meets the §5.3 timing budget.
 
-The leaded module body is approximately **6.0 × 6.95 × 5.6 mm**. Place it at the board end and verify formed leads, optical axis and enclosure clearance. Its package fits the board-outline concept, but is not a low-profile SMD part; assembly thickness remains unspecified. [Vishay package drawing](https://www.vishay.com/docs/82458/tssp40.pdf)
+Keep the receiver powered while armed. Provide local 100 nF and 4.7 µF decoupling and a series-supply resistor footprint; start at 100 Ω and verify supply minimum during load/noise testing. Capture the falling output edge as the event timestamp and rising edge for width validation. Account for module delay: the datasheet's illustrated 7/f0 to 13/f0 interval is about **184–342 µs at 38 kHz under its test conditions**, not a guaranteed fleet-wide residual. The nominal 100 µs residual allocation remains provisional and requires calibration plus worst-case AGC qualification. Do not subtract one typical delay and declare sub-millisecond EEG accuracy.
+
+The leaded module body is approximately **5.0 × 6.95 × 4.8 mm**, with pin order 1 = OUT, 2 = GND, 3 = VS and 2.54 mm pitch. Place it at the board end and verify formed leads, optical axis and enclosure clearance. Its package fits the board-outline concept, but is not a low-profile SMD part; assembly thickness remains unspecified. [Vishay package drawing](https://www.vishay.com/docs/82491/tsop382.pdf)
 
 Proposed station protocol for qualification:
 
 - 940 nm light **modulated at 38 kHz**, one frame per second; station timestamps the first carrier edge and verifies optical emission with a reference detector. A bare unmodulated flash is not the receiver input protocol.
-- At least 100 ms optical idle before a frame. A **32-carrier-cycle initial burst (about 842 µs)** defines the synchronization event. Capture both edges of the demodulated output.
-- After a 2 ms gap, send a Manchester-coded carrier envelope at **500 bit/s**: protocol version (8 bits), session ID (32 bits), event counter (32 bits), CRC-16/CCITT-FALSE (16 bits, polynomial 0x1021, initial 0xFFFF, no reflection, final XOR 0). Fields and bits are sent most-significant first; each bit is carrier-on/off for 1 and off/on for 0, with 1 ms half-bits. Decode after accounting for output inversion and burst-edge delay. Validate the complete envelope against receiver burst/gap behavior.
+- At least 100 ms optical idle before a frame so the AGC begins from a defined protocol state. A **32-carrier-cycle initial burst (about 842 µs)** defines the synchronization event. Capture both edges of the demodulated output.
+- After a 2 ms gap, send a pulse-distance-coded carrier envelope containing protocol version (8 bits), session ID (32 bits), event counter (32 bits), and CRC-16/CCITT-FALSE (16 bits, polynomial 0x1021, initial 0xFFFF, no reflection, final XOR 0). Fields and bits are sent most-significant first. Each bit uses a **16-carrier-cycle burst** followed by **16 cycles off for 0** or **32 cycles off for 1**. Thus every carrier burst is 16 cycles and every following gap is at least 16 cycles, satisfying the TSOP38238's published AGC2 constraints without merged Manchester half-bits. Decode after accounting for output inversion and burst-edge delay, then validate the complete envelope on hardware. This payload takes approximately 74–111 ms depending on data, within the one-frame-per-second schedule.
 - Timestamp the initial edge before validating the payload. A bad CRC does not become a valid sync event. Event counter and session ID prevent false matching after a missed pulse or restart.
 - Store station-side event IDs/timestamps for offline joins. The first implementation uses one station; multiple emitters driven by that station must be measured for skew.
 
@@ -427,7 +429,7 @@ The authors of [A scalable and robust system for audience EEG recordings](https:
 | Light baseline | Vishay VEML6030 — [C132182](https://www.lcsc.com/product-detail/C132182.html) | 2 × 2 × 0.87 mm | LCSC localized detail reports stock; recheck exact order quantity. |
 | Finite-fleet microphone | TDK ICS-43434 — [C5656610](https://www.lcsc.com/product-detail/C5656610.html) | 3.5 × 2.65 × 0.98 mm | Reports 4,839; **manufacturer discontinuation applies**. Limit to documented finite-fleet/prototype use. |
 | Long-term microphone candidate | TDK MMICT5848-00-012 — [C20344623](https://www.lcsc.com/product-detail/Microphones_TDK-InvenSense-MMICT5848-00-012_C20344623.html) | Datasheet nominal 3.5 × 2.65 × 0.98 mm; catalog field inconsistent | Not available now. Verify supply, clocking and mode at 32 kHz before substitution. |
-| Integrated IR receiver | Vishay TSSP4038 — [C143753](https://www.lcsc.com/product-detail/C143753.html) | Three leads, 2.54 mm pitch; body approximately 6.0 × 6.95 × 5.6 mm | Reports 3,458. Fixed-gain 38 kHz receiver; qualify optical delay, coverage and lead/enclosure fit. |
+| Integrated IR receiver | Vishay TSOP38238 — [C141632](https://www.lcsc.com/product-detail/C141632.html) | SIP-3, 2.54 mm pitch; body approximately 5.0 × 6.95 × 4.8 mm | Selected for higher sensitivity; LCSC direct listing showed substantial stock on 2026-09-20. Qualify AGC-dependent first-edge timing, coverage, burst compatibility and lead/enclosure fit. |
 | Single shared LDO | TI TLV75533PDBVR — [C404027](https://www.lcsc.com/product-detail/C404027.html) | SOT-23-5 | Reports 57,715; MOQ 5. 3.3 V, 500 mA; dropout, load-step and thermal qualification required. |
 | Charger / power arbitration | Microchip MCP73871T-2CCI/ML — [C511310](https://www.lcsc.com/product-detail/C511310.html) | QFN20 exposed pad, 4 × 4 mm | Reports 2,525. Exact 4.2 V variant; configure USB input and cell-specific charge limits. |
 
@@ -448,7 +450,7 @@ Select at least 12 sets of critical components for a ten-device fleet plus bring
 | Recording integrity | Exactly 115,200 scheduled clips of 3,200 samples each (**368,640,000 samples**) over 16 h in the nominal pod clock domain. Verify 500 ms start spacing, 100 ms valid capture windows, microphone settling, and explicit 400 ms gaps. Calibrate clock duration against an independent reference; no silent duplication/loss. Inject storage stalls, correctable/uncorrectable NAND errors, program/erase failures and sensor bus faults; exercise near-full media, verify CRC, bad-block reserves and sample indices. |
 | RAM/time deadlines | Link map and stack/high-water evidence meet §8; DMA halves serviced within 32 ms; qualified storage stalls <1 s; capture never blocked by flash or USB work. |
 | Power-loss recovery | Cut power during data, metadata, segment rollover and firmware update operations. Recover previous committed records, report any tail loss, and preserve earlier sessions. Demonstrate the power-fail flush arrangement rather than assuming it. |
-| Optical/timing | ≥10,000 events per qualified condition, including distance/angle extremes, lighting, thermal/battery extremes and simultaneous storage activity. Measure integrated-receiver detection delay versus irradiance and verify burst/payload decoding. Compare all headset pairs with independent reference capture. Target ≤500 µs; maximum ≤1 ms for valid EEG-aligned intervals. |
+| Optical/timing | ≥10,000 events per qualified condition, including distance/angle extremes, lighting, thermal/battery extremes, preceding valid/invalid/interfering bursts and simultaneous storage activity. Measure TSOP38238 first-edge delay versus irradiance and AGC history, and verify burst/payload decoding. Compare all headset pairs with independent reference capture. Target ≤500 µs; maximum ≤1 ms for valid EEG-aligned intervals. |
 | Timing failure cases | Missed/duplicate frames, bad CRC, false starts, counter wrap, reset, occlusion, dropped Muse packets, and marker ambiguity produce correct flags and bounded/invalid holdover. No false claim of alignment after loss of anchors. |
 | EEG integrity | First use a signal source/phantom with 5 kΩ, 50 kΩ and 100 kΩ source impedances and deliberate imbalance. Compare passive harness with powered pod, audio, flash, gas heater and markers individually and together. Meet §6 noise/crosstalk targets before worn testing. |
 | Sensor validity | Each 1 Hz value represents a fresh conversion; preserve gas heater validity and light exposure settings. Test saturation, warm-up, disconnection, stale readings and nearby charger heat. |
