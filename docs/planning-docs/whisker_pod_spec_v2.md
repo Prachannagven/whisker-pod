@@ -1,6 +1,6 @@
 # Whisker Pod v2 — hardware and firmware design specification
 
-**Revision:** 2.5, 2026-09-20 — TSOP38238 selected for increased IR sensitivity
+**Revision:** 2.8, 2026-09-21 — 1 s audio cadence and single 8-Gbit managed NAND
 
 **Purpose:** Design handoff for a compact Muse S Athena synchronization and environmental-recording accessory.
 
@@ -13,7 +13,7 @@
 | Component | Model Number | Spec | LCSC Number |
 |---|---|---|---|
 | Microcontroller | STM32L452CEU6 | Cortex-M4F, 80 MHz, 512 KiB flash, 160 KiB SRAM, SAI/I²S, USB FS, DAC, SPI, UFQFPN48; no TrustZone; qty 1 | [C222355](https://www.lcsc.com/product-detail/C222355.html) |
-| SPI NAND flash | W25N04KVZEIR | 4 Gbit / 512 MiB, 3.3 V, standard/dual/quad SPI, on-die ECC, WSON8; qty 2 | [C5342170](https://www.lcsc.com/product-detail/C5342170.html) |
+| Managed NAND storage | MKDV8GIL-AST | 8 Gbit (1 GB decimal, approximately 0.93 GiB), 2.7–3.6 V, SD protocol over 1-bit SPI, integrated ECC/wear leveling/bad-block management, LGA-8 6 × 8 mm; qty 1 | [C26159627](https://www.lcsc.com/product-detail/C26159627.html) |
 | IR receiver | TSOP38238 | Integrated 38 kHz receiver with legacy AGC2, approximately 950 nm peak sensitivity, active-low output, 2.0–5.5 V; qty 1 | [C141632](https://www.lcsc.com/product-detail/C141632.html) |
 | Digital microphone | ICS-43434 | I²S output, 24-bit source converted to stored 16-bit PCM, supports 32 kHz operation; qty 1; discontinued but acceptable for prototype fleet | [C5656610](https://www.lcsc.com/product-detail/C5656610.html) |
 | Gas/environment sensor | BME688 | I²C, gas resistance plus temperature, humidity and pressure; 1 Hz configured measurement; qty 1 | [C3664478](https://www.lcsc.com/product-detail/C3664478.html) |
@@ -22,7 +22,7 @@
 | LiPo charger and power-path controller | MCP73871T-2CCI/ML | Single-cell 4.2 V charging, USB/battery load sharing and source arbitration, QFN20; qty 1 | [C511310](https://www.lcsc.com/product-detail/C511310.html) |
 | Protected LiPo cell | TBD | Approximately 1300 mAh planning value; exact cell, protection and NTC require runtime and mechanical qualification | TBD |
 | Muse mating connector | TBD | Must expose and preserve the verified Athena AUX contacts; keyed orientation until reversible wiring is proven | TBD |
-| Host USB connector and protection | TBD | USB 2.0 FS device connection, charging input, CC resistors where required, and low-capacitance ESD protection | TBD |
+| Host USB connector, protection and VBUS sense | TBD | USB 2.0 FS device connection, charging input, CC resistors where required, low-capacitance ESD protection, and a high-impedance divider from VBUS to PB12 | TBD |
 | HSE and LSE crystals | TBD | Frequencies, load capacitance and stability selected from the final STM32 clock tree and timing budget | TBD |
 | Electrode protection network | TBD | Three matched passive channels; leakage, capacitance, resistance and fault limits require Athena characterization | TBD |
 | Marker attenuator passives | TBD | Two 100 kΩ / 1 kΩ stages, 0.1% low-tempco resistors, subject to measured AUX impedance | TBD |
@@ -37,9 +37,9 @@ This is the authoritative design-level component list. `TBD` means the function 
 | Procurement | **All purchased components must come through LCSC**, including battery, connectors, protection, clocks, and passives. A manufacturer datasheet hosted elsewhere is a technical reference, not authorization to buy elsewhere. |
 | Mechanics | PCB outline **strictly less than 60 × 10 mm**. Use **59 × 9 mm** as the layout target. Battery may be mounted separately on the headset strap. Total assembly thickness and weight are not yet constrained. |
 | Runtime | **16 hours** of scheduled recording on one charge, with audio, environmental sensing, and IR reception operating together. |
-| Audio | **Mono, 32,000 samples/s, signed 16-bit PCM; capture 100 ms every 500 ms.** Each clip contains 3,200 samples (6,400 bytes), with a scheduled 400 ms gap; 20% coverage. No compression, alternate audio rates, or 24-bit stored audio in the baseline. |
+| Audio | **Mono, 32,000 samples/s, signed 16-bit PCM; capture 100 ms every 1 s.** Each clip contains 3,200 samples (6,400 bytes), with a scheduled 900 ms gap; 10% coverage. No compression, alternate audio rates, or 24-bit stored audio in the baseline. |
 | Environment | One fresh ambient-light measurement and one fresh gas-sensor measurement per second. Gas sensor selection restricted to **BME688 or SGP40**. |
-| Storage | **At least 1 GB of allocatable nonvolatile log space** after device-management reserves; reserve at least 0.85 GB free before a 16-hour session. Use two 4-Gbit SPI NAND devices. External memory communication is restricted to SPI/QSPI/I2C; **no eMMC or SDMMC storage interface**. |
+| Storage | One **8-Gbit managed NAND** device, providing 1 GB decimal (approximately 0.93 GiB) before controller/formatting overhead. Communicate using the device's 1-bit SPI mode; do not connect or enable the STM32 SDMMC peripheral and do not use eMMC. Require at least 0.45 GB reported free before a 16-hour session. |
 | MCU | **STM32L452CEU6, Cortex-M4 without TrustZone**, with DSP/FPU, DMA, SPI, I2S via SAI, native USB, DAC and timer capture. 160 KiB SRAM; verify the revised allocation in §8. Microphone I2S and host USB remain unchanged. |
 | EEG connections | Three passive external electrode inputs into Athena AUX channels; the fourth AUX channel carries a synchronization marker. Muse acquires EEG; the pod does not digitize EEG. |
 | Synchronization | **500 µs target and 1 ms maximum pairwise alignment error after post-processing**, over the qualified operating envelope. This is an acceptance requirement, not a demonstrated capability. |
@@ -60,7 +60,7 @@ flowchart LR
     MIC[Digital microphone] -->|SAI + DMA| MCU
     GAS[BME688 or SGP40] -->|I2C| MCU
     ALS[Ambient light] -->|I2C| MCU
-    MCU -->|SPI1, two chip selects| MEM[2 x 4-Gbit SPI NAND]
+    MCU -->|SPI1, SD protocol| MEM[1 x 8-Gbit managed NAND]
     MCU --> DAC[Timed DAC marker + passive attenuation]
     DAC --> AUX[Muse marker AUX]
     ELEC[Three external electrodes] --> PROT[Low-leakage passive protection]
@@ -83,7 +83,7 @@ The schematic must correct the following v1 problems:
 - Remove all electrical sharing between SWD and electrodes. Firmware “analog mode” does not remove MCU pad capacitance, protection leakage, or reset-time behavior.
 - A 3.3 V LDO cannot maintain 3.3 V from a cell discharged to 3.0 V. Rail selection, cutoff, and usable battery capacity must be calculated together.
 - Do not treat USB shell, signal ground, electrode reference, and patient bias as interchangeable. Do not bridge proprietary AUX pins using ordinary USB assumptions.
-- Audio uses scheduled 100 ms clips every 500 ms. IR reception and timing remain active between clips; deep Stop with every peripheral off is not the recording power model.
+- Audio uses scheduled 100 ms clips every 1 s. IR reception and timing remain active between clips; deep Stop with every peripheral off is not the recording power model.
 
 ## 4. STM32 selection and interface allocation
 
@@ -110,7 +110,7 @@ Use the following proposed allocation, checked against DS11912 pin/alternate-fun
 | Marker | PA4, DAC1_OUT1 |
 | Audio clock / word select / data | PA8 / PA9 / PA10, SAI1 block A, AF13 |
 | Storage clock / MISO / MOSI | PA5 / PA6 / PA7, SPI1, AF5 |
-| NAND chip selects 0 / 1 | PB10 / PB13, GPIO; separate pull-ups keep both inactive during reset |
+| Managed NAND chip select | PB10, GPIO; pull-up keeps it inactive during reset; PB13 is released |
 | Shared environmental I2C | PB6 / PB7, I2C1, AF4 |
 | Host USB D− / D+ | PA11 / PA12, AF10 |
 | Dedicated SWD | PA13 / PA14, NRST, ground, target-voltage sense |
@@ -119,9 +119,13 @@ Use the following proposed allocation, checked against DS11912 pin/alternate-fun
 | Battery ADC | PA1; finalize ADC channel in CubeMX |
 | Battery divider enable / USB input-limit select | PB0 / PB2, GPIO; PB2 drives MCP73871 PROG2 with a default-low pull-down |
 | Status LED / charge status | PB1 / PB11, GPIO |
-| Divided host VBUS sense | PB12, GPIO; PA9 remains assigned to audio |
+| Divided host VBUS sense | PB12, 5 V-tolerant (`FT`) GPIO; PA9 remains assigned to audio |
 
-Use hardware SPI with DMA and GPIO chip selects. Pull NAND /WP and /HOLD inactive for standard SPI operation. QSPI is allowed by the requirements but is not wired in this baseline; enabling it requires a revised pin allocation and PCB. Reserve distinct DMA resources for SAI, SPI and DAC. Keep unused interfaces disabled and omit the expansion header.
+Use hardware SPI with DMA and one GPIO chip select. The storage device uses SD commands transported over ordinary 1-bit SPI; it does not use the STM32 SDMMC peripheral. QSPI is allowed by the requirements but is not wired in this baseline. Reserve distinct DMA resources for SAI, SPI and DAC. Keep unused interfaces disabled and omit the expansion header.
+
+PB12 is classified `FT` in the STM32L452CEU6 pin table and is the selected host-VBUS detector. Do **not** connect 5 V VBUS directly to it. ST's absolute maximum for an FT input is `min(VDD, VDDA, VDDUSB) + 4.0 V`; at initial plug-in the MCU rails can still be near 0 V while VBUS is already 5 V. Use a high-impedance divider, initially **680 kΩ from VBUS to PB12 and 1 MΩ from PB12 to ground**, plus **100 nF from PB12 to ground** for filtering. Across 4.75–5.5 V VBUS and 1% resistor tolerance, the nominal design presents approximately 2.80–3.30 V to PB12. Verify thresholds, leakage, attach/detach time, ESD behavior and all power-sequencing corners before release. The divider, not the FT label alone, prevents an out-of-limit voltage before 3V3_SYS rises. [STM32L452 datasheet](https://www.st.com/resource/en/datasheet/stm32l452ce.pdf)
+
+Connect **VDDUSB to 3V3_SYS**, not to raw USB VBUS and not directly to the LiPo cell. Thus the MCP73871 selects USB or battery at the power-path level and the system LDO supplies the MCU's VDD, VDDA and VDDUSB domains with regulated 3.3 V. VDDUSB requires 3.0–3.6 V whenever USB is used. Place its local bypass capacitor at the pin according to ST's hardware guide. Keeping VDDUSB physically powered from 3V3_SYS allows the battery-powered firmware to prepare storage safely before USB enumeration; PB12 independently reports whether a host VBUS is present.
 
 Follow ST's [STM32L4 hardware guide AN4555](https://www.st.com/resource/en/application_note/an4555-getting-started-with-stm32l4-series-and-stm32l4-series-hardware-development-stmicroelectronics.pdf) during schematic development. Review [ES0387 errata](https://www.st.com/resource/en/errata_sheet/es0387-stm32l451xx452xx462xx-device-errata-stmicroelectronics.pdf) against the purchased silicon revision, especially DMA, SAI, SPI, timers and power modes. Use the normal internal LDO configuration, without external SMPS components.
 
@@ -229,7 +233,7 @@ These are proposed starting values and a calculation, not certified Muse input l
 ### 6.4 PCB requirements
 
 - Use a four-layer layout as the initial stackup: components/signals, uninterrupted ground reference, power/slow signals, components/signals. The QFN/WSON baseline requires no BGA escape; verify fabrication capability and courtyards before committing footprints.
-- Reserve a quiet region at the Muse/electrode end. Keep microphone clocks, SPI NAND, USB, oscillators, LEDs, and charger at the other end. Do not route digital clocks beneath or parallel to electrode traces.
+- Reserve a quiet region at the Muse/electrode end. Keep microphone clocks, managed NAND, USB, oscillators, LEDs, and charger at the other end. Do not route digital clocks beneath or parallel to electrode traces.
 - Use placement and local return paths on a continuous ground reference; do not cut an arbitrary analog/digital ground moat. Sensitive electrodes are signals, not return conductors.
 - Route short protected electrode traces without digital test stubs. Place appropriate entry protection at the connector. Keep high-voltage DAC nodes away from final attenuated output and electrode lines.
 - Keep high-current storage/charger loops local to their decoupling. Use the lowest GPIO slew rate that passes timing. Provide source-series clock damping footprints and determine values during signal-integrity testing.
@@ -250,7 +254,7 @@ For the I2S candidate, use 32-bit left/right slots at 32 kHz: 64 clocks/frame gi
 
 Onboard work consists of channel extraction, fixed-point conversion, clipping/drop counters, optional one-second RMS/peak summaries, sensor compensation, and event framing. Raw samples remain available for host analysis. Keep scheduled audio DMA and IR capture work ahead of USB, storage bookkeeping, and optional DSP. A PDM substitution requires filter/decimation validation; it is not a wiring-only replacement. [ST AN5027](https://www.st.com/resource/en/application_note/an5027-interfacing-pdm-digital-microphones-using-stm32-mcus-and-mpus-stmicroelectronics.pdf)
 
-Schedule clip starts at session offsets 0 ms, 500 ms, 1,000 ms, and so on, using the pod clock; retain exactly 3,200 consecutive samples per clip. The 400 ms gaps are intentional and must remain explicit in exported timing. Per-second audio summaries describe only the two captured windows, not the unobserved interval.
+Schedule clip starts at session offsets 0 ms, 1,000 ms, 2,000 ms, and so on, using the pod clock; retain exactly 3,200 consecutive samples per clip. The 900 ms gaps are intentional and must remain explicit in exported timing. Per-second audio summaries describe only the captured window, not the unobserved interval.
 
 The initial implementation may keep microphone clocks/DMA running and retain only scheduled windows. For lower power, qualify microphone standby and clock gating between clips: start clocks early enough for datasheet startup/settling, discard invalid startup samples, and preserve the full 100 ms valid window. Measure this overhead before claiming power savings. IR capture and 1 Hz environmental schedules continue through all audio gaps.
 
@@ -284,33 +288,33 @@ All GB/MB below are decimal; KiB means 1024 bytes, MiB means 1,048,576 bytes, an
 
 | Record | Rate / allocation | 16-hour allocation |
 |---|---|---:|
-| Audio | 3,200 samples/clip × 2 bytes × 2 clips/s | **737,280,000 bytes** |
+| Audio | 3,200 samples/clip × 2 bytes × 1 clip/s | **368,640,000 bytes** |
 | Environment | 32 bytes/s combined; includes readings/configuration/validity | 1,843,200 bytes |
 | IR events | 32 bytes/event at 1 event/s | 1,843,200 bytes |
-| Audio clip timing records | 32 bytes/clip × 2 clips/s | 3,686,400 bytes |
-| **Subtotal** | | **744,652,800 bytes** |
+| Audio clip timing records | 32 bytes/clip × 1 clip/s | 1,843,200 bytes |
+| **Subtotal** | | **374,169,600 bytes** |
 | Headers, CRCs, manifests, faults, optional summaries | Budget an additional 32 MB | 32,000,000 bytes |
-| **Session planning total** | | **776,652,800 bytes** |
+| **Session planning total** | | **406,169,600 bytes** |
 
-Require **0.85 GB free user space** before recording; report available duration based on actual good-block log capacity after reserves. Do not overwrite existing sessions automatically. Invalid optical-edge storms must be counted/rate-limited rather than generating an unbounded log.
+Require **0.45 GB free user space** before recording; report available duration from the capacity actually reported by the storage device after its controller reserves and formatting. Do not overwrite existing sessions automatically. Invalid optical-edge storms must be counted/rate-limited rather than generating an unbounded log.
 
-Use **two Winbond W25N04KVZEIR** devices on one standard SPI bus with independent chip selects. Each is 4 Gbit (512 MiB), operates from the common 3.3 V rail, and uses an **8 × 6 mm WSON8** package. Orient the 6 mm dimension across the board. Total raw main-array capacity is **1,073,741,824 bytes (1 GiB)**. One device is insufficient. [Winbond datasheet hosted by LCSC](https://datasheet.lcsc.com/datasheet/pdf/7d75e72a5273e6ab1578062270e03352.pdf?productCode=C5342170)
+Use one **MK MKDV8GIL-AST**, LCSC **C26159627**, in its 6 × 8 mm LGA-8 package. It is an 8-Gbit managed NAND device: **1,000,000,000 nominal bytes, approximately 0.93 GiB**, before its internal controller reserves and filesystem/log overhead. It operates from 2.7–3.6 V, supports 50 MHz 1-bit SPI mode, and integrates ECC, wear leveling and bad-block management. LCSC reported 1,401 units in stock when checked on 2026-09-21. It is not eMMC; the STM32 communicates using SD commands over its ordinary SPI1 peripheral. [LCSC product page](https://www.lcsc.com/product-detail/C26159627.html)
 
-Allocate **64 MiB total** for factory-bad blocks, grown-bad-block replacements, management metadata and update staging, leaving **1,006,632,960 bytes** for session logs, including record framing. The two devices contain 8,192 blocks of 128 KiB; the datasheet minimum of 4,016 valid blocks per device permits up to 160 initial bad blocks across the pair. Within the 512-block reserve, provision 32 blocks for management, 32 for updates and the remainder for bad blocks/replacements. Check actual good capacity and reserve health before every session; reject recording if either limit fails. Never count spare/OOB bytes as audio capacity.
+Do not assume the entire nominal capacity is host-addressable. At provisioning, record the reported logical-block count, reserve **at least 64 MB of that exposed capacity** for redundant manifests, recovery metadata, firmware-update staging and free-space headroom, and verify that at least 450 MB remains free before starting a 16-hour session. Internal bad-block replacement and overprovisioning are controller-managed and must not be counted as application reserve.
 
-Start at **8 MHz standard SPI**, with a raw transfer ceiling of 1 MB/s versus 12.8 kB/s average PCM and 64 kB/s during capture. Command and NAND busy times reduce that ceiling. Raise clock speed only after signal-integrity testing. Use explicit page/cache operations; no memory-mapped execution, eMMC commands, SD protocol or parallel NAND controller.
+Start SD-over-SPI initialization at the protocol-required low clock rate, then use **8 MHz SPI** initially, with a raw transfer ceiling of 1 MB/s versus 6.4 kB/s average PCM and 64 kB/s during capture. Protocol and controller busy times reduce that ceiling. Raise the operational clock only after signal-integrity and power-interruption testing; the part is rated up to 50 MHz. Do not use memory-mapped execution, eMMC commands or the STM32 SDMMC controller.
 
-This simplifies the MCU and wiring but introduces NAND-management firmware. **On-chip ECC does not provide wear leveling or bad-block management.** Use an append-only page log with bounded block-level metadata, rather than a general sector-translation layer or FAT directly over raw NAND. The K-series has no automatic bad-block remapping to rely on. [Winbond technical FAQ](https://www.winbond.com/hq/support/faq/technical/?__locale=en)
+The device exposes logical sectors and performs ECC, wear leveling and bad-block management internally. Retain an application-level append-only log so torn writes and session recovery remain under firmware control. Do not implement a raw-NAND bad-block table in the STM32, and do not assume the managed controller makes multi-sector updates atomic.
 
 Driver and log requirements:
 
-- Scan and preserve factory bad-block markers before any erase; retain redundant, versioned management records. Persist erase counts in flash with a bounded RAM cache and rotate reusable blocks between sessions, including management blocks. Use a compact bad-block bitmap; do not allocate a page-level map for the entire device.
-- Enable on-chip ECC and inspect its status for every page read, including export and update verification. Check program/erase failure status; quarantine failed blocks, migrate recoverable committed data and report uncorrectable records explicitly. CRC supplements ECC; it does not replace it.
-- Program pages once, in ascending order within each block. Pre-erase sufficient good blocks before recording and maintain an erased-block queue. Do not erase live session data to make room without an explicit user deletion.
-- Pack records across 2,048-byte pages, with at most 16 bytes of page framing. Do not pad every 6,400-byte clip to four whole pages: that would waste capacity. Page framing consumes approximately 6 MB per session and fits within the existing 32 MB allowance; management/update reserves are separate.
-- Use page-buffered ECC reads, not a high-speed read mode that bypasses ECC. Recovery must distinguish a complete CRC-valid record from a torn final page and retain the last committed records.
+- Use fixed-size logical-sector writes through the SD-over-SPI driver and retain redundant, versioned management records. Batch sequential writes without delaying an audio deadline.
+- Keep CRCs on records and manifests even though ECC is internal. Treat any device-reported read/write error or capacity change as a storage fault, stop cleanly, and preserve earlier committed sessions.
+- Do not overwrite live session data or reclaim old sessions without an explicit user deletion. Maintain sufficient free logical sectors so the internal controller is not exercised only in a near-full state.
+- Pack records across logical sectors rather than padding every 6,400-byte clip to an erase or allocation boundary. Recovery must distinguish a complete CRC-valid record from a torn final sector and retain the last committed records.
+- Qualify controller latency, flush behavior and recovery after power removal at every point in a multi-sector record. A successful SPI transfer does not by itself prove that data has reached nonvolatile media.
 
-These are design requirements, not completed firmware. Qualify the exact device's program/erase ordering, ECC status decoding and power-loss behavior before schematic/firmware release.
+These are design requirements, not completed firmware. Qualify the exact device's sector-write completion semantics, error reporting, flush behavior and power-loss recovery before schematic/firmware release.
 
 ### 8.2 RAM allocation and sustained-write requirements
 
@@ -318,25 +322,25 @@ These are design requirements, not completed firmware. Qualify the exact device'
 |---|---:|
 | Packed PCM ring | 64 KiB |
 | Raw I2S DMA ping-pong buffers | 16 KiB |
-| NAND page buffers and block-management state | 8 KiB |
+| Storage sector buffers and log state | 8 KiB |
 | DSP, sensor state, marker buffers, event queues | 16 KiB |
 | Stacks, USB, log control and application state | 40 KiB |
 | **Allocated total** | **144 KiB** |
 | **Unallocated margin within 160 KiB** | **16 KiB** |
 
-The PCM ring holds **10 complete clips** (64,000 bytes), approximately **5 seconds of scheduled arrivals**. During capture, data still arrives at 64,000 bytes/s. A 16 KiB raw stereo-slot DMA buffer holds **64 ms** at 256,000 bytes/s; process each 8 KiB half within **32 ms**. Validate SRAM-bank/DMA accessibility and measure stacks; retain at least 16 KiB unallocated after the real linker map. Do not add BSEC or a large translation table without revisiting this budget. No external SRAM is required by the proposed allocation.
+The PCM ring holds **10 complete clips** (64,000 bytes), approximately **10 seconds of scheduled arrivals**. During capture, data still arrives at 64,000 bytes/s. A 16 KiB raw stereo-slot DMA buffer holds **64 ms** at 256,000 bytes/s; process each 8 KiB half within **32 ms**. Validate SRAM-bank/DMA accessibility and measure stacks; retain at least 16 KiB unallocated after the real linker map. Do not add BSEC or a large filesystem cache without revisiting this budget. No external SRAM is required by the proposed allocation.
 
-Use page-aligned asynchronous SPI transactions and bounded queues. Require worst-observed write/service stalls <1 s and sustained committed throughput ≥32,000 bytes/s under the actual access pattern, including near-full/aged media and bad-block replacement. This exceeds twice the average record input while the ring absorbs capture bursts. Service IR/audio while NAND is busy; do not spin in a blocking interrupt. If qualification fails, adjust buffering or select another permitted SPI/QSPI memory; never discard samples silently.
+Use asynchronous SPI transactions and bounded queues. Require worst-observed write/service stalls <1 s and sustained committed throughput ≥16,000 bytes/s under the actual access pattern, including near-full/aged media and internal garbage collection. This exceeds twice the average record input while the ring absorbs capture bursts. Service IR/audio while storage is busy; do not spin in a blocking interrupt. If qualification fails, adjust buffering or select another permitted SPI/QSPI memory; never discard samples silently.
 
 ### 8.3 Persistent records and interruption handling
 
-- Organize the on-device append-only log into **10-minute wall-clock segments**, each containing up to 1,200 clips. During USB export, reconstruct a packed PCM WAV containing 7.68 MB of audio (120 s of captured sound) per segment; no on-device FAT filesystem is required. Its mandatory sidecar maps every clip to its acquisition time and file offset; WAV playback alone concatenates clips and does not represent elapsed time. Host analysis must preserve the 400 ms gaps, not label concatenated samples as continuous audio.
+- Organize the on-device append-only log into **10-minute wall-clock segments**, each containing up to 600 clips. During USB export, reconstruct a packed PCM WAV containing 3.84 MB of audio (60 s of captured sound) per segment; no on-device FAT filesystem is required. Its mandatory sidecar maps every clip to its acquisition time and file offset; WAV playback alone concatenates clips and does not represent elapsed time. Host analysis must preserve the 900 ms gaps, not label concatenated samples as continuous audio.
 - Store device/session ID, firmware version, sensor identity, audio format, clock configuration/calibration, and marker template version in the manifest.
 - Each 32-byte clip record contains a 64-bit clip-start timer tick, 64-bit first stored sample index, 32-bit clip sequence number, 32-bit sample count, 32-bit flags and 32-bit CRC. File offsets follow from the segment manifest and sample index. Stored indices are contiguous in the file, not in wall-clock time; derive time within a clip using the calibrated audio clock. Environmental records preserve acquisition time, raw values, configuration, and validity. IR records preserve event/session IDs, captured edge and marker-start ticks, and decode/overflow status.
 - Use explicit little-endian versioned binary records with length and CRC; do not serialize compiler structs or pointers. Export readable CSV/JSON companions on the host.
 - Append committed-length/checkpoint records at least once per second, packing them into the normal page stream. Commit full pages continuously; carry the unfinished page into the next clip rather than padding each checkpoint. At a clean stop, program the final partial page once with padding. Recovery scans forward from the latest valid checkpoint and accepts only complete records; qualify at most one second of uncommitted tail loss on abrupt interruption. Preserve previous sessions and record a new boot epoch.
 - Brownout detection must leave time to finish outstanding NAND programs, check status and append the final commit if supply permits. Never start an erase during shutdown. Abrupt-removal tests must prove recovery even when a final commit is impossible; on-chip ECC and record CRCs do not by themselves establish power-fail safety.
-- On imminent overflow, low power, or full media, stop with an explicit error and preserved committed data. A missed clip, short clip or unreported loss within a capture window fails qualification; the scheduled 400 ms gaps are expected.
+- On imminent overflow, low power, or full media, stop with an explicit error and preserved committed data. A missed clip, short clip or unreported loss within a capture window fails qualification; the scheduled 900 ms gaps are expected.
 
 ## 9. Power architecture and 16-hour battery budget
 
@@ -348,7 +352,7 @@ Connect host VBUS to MCP73871 IN, the protected cell to VBAT, and OUT to **one T
 
 | Rail | Loads | Regulation / behavior |
 |---|---|---|
-| 3V3_SYS | MCU VDD/VDDA/VDDUSB, both SPI NAND supplies, microphone, environmental sensors, IR receiver and marker circuitry | Single TLV75533PDBVR from MCP73871 OUT. Local decoupling and RC/ferrite filtering where appropriate; filtered branches are not separately regulated rails. |
+| 3V3_SYS | MCU VDD/VDDA/VDDUSB, managed NAND supply, microphone, environmental sensors, IR receiver and marker circuitry | Single TLV75533PDBVR from MCP73871 OUT. Local decoupling and RC/ferrite filtering where appropriate; filtered branches are not separately regulated rails. |
 
 The passive electrode inputs do not require an analog supply. Protect EEG integrity through placement, return paths, attenuation and measured noise performance (§6). Locally filter the receiver supply and MCU analog/marker supply as permitted by ST. Disable the USB peripheral when undocked; VDDUSB can remain on the common 3.3 V rail. Check supply sequencing, filter-induced voltage drops, and back-power through signal pins.
 
@@ -367,16 +371,16 @@ Gated battery sensing must switch the divider without leaving the high-side FET 
 | Off/storage | Hardware power isolation or verified ship mode; account for cell protection/charger leakage. |
 | Armed/recording | Receiver, capture clock, audio/DMA, storage and sensor schedules active; CPU sleeps between work. LED normally off. |
 | Fault/low battery | Commit status and stop cleanly; never silently continue below rail limits. |
-| Docked | Electrode/Muse harness removed; charge, export, configure, or update via USB. MCU remains running. |
+| Docked/export | A qualified high level on divided VBUS sense PB12 selects docked mode. Finish the active clip and NAND transaction, checkpoint and close the recording session, then enumerate USB for charge, read-only export, configuration or update. MCU remains running. |
 
 ### 9.3 Preliminary current and capacity calculation
 
-The following are **engineering allocations, not measured currents or a datasheet-backed worst-case bound**. They retain the previous numerical allocations as planning placeholders for the replacement MCU and two NAND devices, with 1 Hz gas operation; these are not measurements of the new parts. Do not multiply total system current by 20%: IR, clocks, sensors and idle loads remain, and microphone startup/storage overhead must be measured. Replace every allocation with measured state/duty values for the new clip schedule during bring-up before reducing battery capacity.
+The following are **engineering allocations, not measured currents or a datasheet-backed worst-case bound**. They are planning placeholders for the replacement MCU and single managed NAND device, with 1 Hz gas operation; these are not measurements of the new parts. Do not multiply total system current by 10%: IR, clocks, sensors and idle loads remain, and microphone startup/storage overhead must be measured. Replace every allocation with measured state/duty values for the new clip schedule during bring-up before reducing battery capacity.
 
 | Load, battery-current-equivalent through the LDO | Nominal allocation | Stress allocation |
 |---|---:|---:|
 | MCU, clocks, DMA, processing | 6.0 mA | 12.0 mA |
-| Two SPI NAND devices combined, including program/erase/idle | 8.0 mA | 25.0 mA |
+| One managed NAND device, including writes/controller/idle | 4.0 mA | 25.0 mA |
 | Integrated IR receiver and marker circuitry | 0.8 mA | 1.0 mA |
 | Microphone | 0.6 mA | 1.0 mA |
 | Gas sensor/heater | 3.0 mA | 3.0 mA |
@@ -400,13 +404,17 @@ Do not apply buck-converter efficiency formulas to LDO battery current: to first
 
 Use native USB FS with MCU-owned SPI storage. Reconstruct/export files from the append-only log through a framed USB CDC protocol; the web companion may use Web Serial on supported browsers, with a desktop serial exporter as fallback. Keep host access mediated by firmware; do not expose raw writable NAND to the host. USB electrical design follows the exact STM32 supply/ESD requirements.
 
+Firmware chooses the operating mode from the debounced PB12 VBUS-sense input. On a qualified attach, it shall stop scheduling new audio clips, finish the current clip and outstanding storage-sector operation, append and flush a session checkpoint, close the session, and then start USB. VBUS presence selects docked/export capability; the laptop must still request a session transfer, so a charge-only cable does not trigger an uncontrolled dump. During export, recordings are read-only. Delete data only through a separate authenticated/confirmed command after the host verifies the complete transfer. On detach, stop USB cleanly and enter idle; do not append to the closed session. A later recording starts a new session.
+
+At reset, leave the USB peripheral and its 48 MHz clock disabled and leave the VDDUSB domain logically isolated. Once PB12 has qualified high and storage is closed, enable the PWR interface, set `PWR_CR2.USV` (or call the equivalent STM32 HAL VDDUSB-enable routine), start and validate the 48 MHz USB clock, then initialize the USB device stack and connect its pull-up. `USV` tells the STM32 that the externally supplied VDDUSB rail is valid; it does not switch or regulate that rail. On qualified VBUS removal, disconnect and deinitialize USB, stop its clocks, and clear `USV`. Never enable the device pull-up while VBUS is absent, because that can signal or back-power an unpowered host through D+/D−. [STM32L4 reference manual RM0394](https://www.st.com/resource/en/reference_manual/dm00151940.pdf)
+
 Control operations: read device/status/manifest, list sessions, read file ranges with integrity checks, set next-session configuration, and upload/verify a firmware image. Reject unsupported audio formats; the baseline remains 32 kHz/16-bit mono. Store configuration atomically with version and CRC.
 
-Reserve internal flash for a recoverable bootloader and application. Stage updates in the reserved SPI NAND area, verify the complete image and target identity before installation, and retain a recovery path over dedicated SWD/verified ROM boot interface. Internal-flash fit and interrupted-update recovery must be tested; execute firmware from internal flash, not SPI NAND.
+Reserve internal flash for a recoverable bootloader and application. Stage updates in the reserved managed-NAND area, verify the complete image and target identity before installation, and retain a recovery path over dedicated SWD/verified ROM boot interface. Internal-flash fit and interrupted-update recovery must be tested; execute firmware from internal flash, not external storage.
 
 Separate firmware responsibilities into capture/clock, audio DMA/packing, sensor state machines, storage writer, and dock services. No storage/log operations inside timing ISRs. Use watchdog supervision and report queue high-water marks, DMA overrun, storage latency, stale sensors, invalid IR frames, and reset cause in the session diagnostics.
 
-USB FS extraction time is material: exporting roughly 777 MB at an assumed 0.5–1.0 MB/s takes approximately **13–26 minutes**. These are throughput scenarios, not measured speeds; standard-SPI NAND access and ECC checks may reduce throughput below this range. Include progress/resume support. Faster export would require a separately qualified architecture rather than an assumed USB-HS capability.
+USB FS extraction time is material: exporting the approximately 406 MB planned 16-hour session at an assumed 0.5–1.0 MB/s takes approximately **7–14 minutes**. These are throughput scenarios, not measured speeds; SD-over-SPI access and controller stalls may reduce throughput below this range. Include progress/resume support. Faster export would require a separately qualified architecture rather than an assumed USB-HS capability.
 
 ## 11. Relevant prior work and limits of inference
 
@@ -418,12 +426,12 @@ The authors of [A scalable and robust system for audience EEG recordings](https:
 
 ## 12. LCSC procurement register
 
-**MCU and storage checked 2026-09-17; other entries retain the 2026-09-16 LCSC snapshots.** Counts/prices are not reservations and some pages are cached. Prefer direct LCSC stock; none of the rows below qualifies an unspecified “Other Suppliers” substitute. Exact manufacturer and suffix matter. Manufacturer specifications govern electrical design when catalog fields conflict.
+**Storage checked 2026-09-21; MCU checked 2026-09-17; other entries retain the 2026-09-16 LCSC snapshots.** Counts/prices are not reservations and some pages are cached. Prefer direct LCSC stock; none of the rows below qualifies an unspecified “Other Suppliers” substitute. Exact manufacturer and suffix matter. Manufacturer specifications govern electrical design when catalog fields conflict.
 
 | Function / status | Exact candidate and LCSC link | Package / dimensions | Observed supply and qualification |
 |---|---|---|---|
 | MCU baseline, qty 1 | ST STM32L452CEU6 — [C222355](https://www.lcsc.com/product-detail/C222355.html) | UFQFPN48, 7 × 7 mm | Direct detail reports 312. Cortex-M4, no TrustZone; verify full pin/DMA assignment. |
-| SPI NAND baseline, **qty 2** | Winbond W25N04KVZEIR — [C5342170](https://www.lcsc.com/product-detail/C5342170.html) | WSON8, 8 × 6 mm | Direct detail reports 3,152. Each 4 Gbit / 512 MiB; two required. Qualify ECC, bad-block handling, capacity reserve and interruption recovery. |
+| Managed NAND baseline, **qty 1** | MK MKDV8GIL-AST — [C26159627](https://www.lcsc.com/product-detail/C26159627.html) | LGA-8, 6 × 8 mm | Direct detail reported 1,401 in stock. 8 Gbit; SD protocol over 1-bit SPI, integrated ECC/wear leveling/bad-block management. Qualify exposed capacity, latency, interruption recovery and long-term sourcing. |
 | Gas baseline | Bosch BME688 — [C3664478](https://www.lcsc.com/product-detail/C3664478.html) | LGA8, 3 × 3 × 0.93 mm | Reports 1,207. Validate 1 Hz heater profile and current. |
 | Gas alternative | Sensirion SGP40-D-R4 — [C2874215](https://www.lcsc.com/product-detail/C2874215.html) | DFN6, 2.44 × 2.44 × 0.85 mm | LCSC-hosted datasheet/listing identified; detail availability could not be confirmed. |
 | Light baseline | Vishay VEML6030 — [C132182](https://www.lcsc.com/product-detail/C132182.html) | 2 × 2 × 0.87 mm | LCSC localized detail reports stock; recheck exact order quantity. |
@@ -435,7 +443,7 @@ The authors of [A scalable and robust system for audience EEG recordings](https:
 
 This is a **candidate procurement register, not a complete purchase BOM**. Unselected required groups are: cell/protection/NTC, battery and electrode connectors, full-contact Muse mating connector, host connector/service contacts, HSE/LSE crystals and load capacitors, USB protection, electrode protection, battery-divider gate stage, LEDs, all resistors/capacitors, and any optical filter. Each needs exact LCSC C-number, quantity, tolerance/rating, package drawing, and stock/lead-time check in the schematic BOM. No unverified C-number is invented to make this list appear complete.
 
-Select at least 12 sets of critical components for a ten-device fleet plus bring-up spares when supply permits: this means at least 12 MCUs and **24 NAND chips**. Do not change to a wider package, reduced recording duration, storage capacity below the revised minimum, or another distributor to bypass a shortage. Mark the affected release gate and requalify an LCSC alternative. Manufacturer CAD/EDA footprints are starting points only; review against drawings.
+Select at least 12 sets of critical components for a ten-device fleet plus bring-up spares when supply permits: this means at least 12 MCUs and **12 managed NAND chips**. Do not change to a wider package, reduced recording duration, storage capacity below the revised minimum, or another distributor to bypass a shortage. Mark the affected release gate and requalify an LCSC alternative. Manufacturer CAD/EDA footprints are starting points only; review against drawings.
 
 ## 13. Verification, release gates, and handoff
 
@@ -446,25 +454,25 @@ Select at least 12 sets of critical components for a ten-device fleet plus bring
 | Exact-package interface fit | CubeMX/netlist confirms all allocated functions simultaneously, including clocks, analog supplies and DMA; schematic pin numbers independently checked. No electrode/debug sharing. |
 | Mechanical fit | 59 × 9 mm target PCB or another outline strictly below 60 × 10 mm; verified connector/land-pattern courtyards, QFN/WSON courtyards, apertures, and battery strain relief. |
 | Power/thermal | Sweep cell voltage and exercise worst storage/heater/USB loads. The common 3.3 V rail meets device limits, with no backfeed, proper cutoff, and acceptable local heating. Exercise MCP73871 USB/battery handover and input-current limits; no MCU reset or storage corruption. Check worn and docked states separately. |
-| Runtime | All ten production-intent units record ≥16 h of 100 ms clips every 500 ms at 32 kHz/16-bit with fresh 1 Hz sensors and IR reception on the selected battery over the agreed temperature/aging envelope. |
-| Recording integrity | Exactly 115,200 scheduled clips of 3,200 samples each (**368,640,000 samples**) over 16 h in the nominal pod clock domain. Verify 500 ms start spacing, 100 ms valid capture windows, microphone settling, and explicit 400 ms gaps. Calibrate clock duration against an independent reference; no silent duplication/loss. Inject storage stalls, correctable/uncorrectable NAND errors, program/erase failures and sensor bus faults; exercise near-full media, verify CRC, bad-block reserves and sample indices. |
+| Runtime | All ten production-intent units record ≥16 h of 100 ms clips every 1 s at 32 kHz/16-bit with fresh 1 Hz sensors and IR reception on the selected battery over the agreed temperature/aging envelope. |
+| Recording integrity | Exactly 57,600 scheduled clips of 3,200 samples each (**184,320,000 samples**) over 16 h in the nominal pod clock domain. Verify 1 s start spacing, 100 ms valid capture windows, microphone settling, and explicit 900 ms gaps. Calibrate clock duration against an independent reference; no silent duplication/loss. Inject storage stalls, device/controller errors and sensor bus faults; exercise near-full media, verify CRC, capacity reserve and sample indices. |
 | RAM/time deadlines | Link map and stack/high-water evidence meet §8; DMA halves serviced within 32 ms; qualified storage stalls <1 s; capture never blocked by flash or USB work. |
 | Power-loss recovery | Cut power during data, metadata, segment rollover and firmware update operations. Recover previous committed records, report any tail loss, and preserve earlier sessions. Demonstrate the power-fail flush arrangement rather than assuming it. |
 | Optical/timing | ≥10,000 events per qualified condition, including distance/angle extremes, lighting, thermal/battery extremes, preceding valid/invalid/interfering bursts and simultaneous storage activity. Measure TSOP38238 first-edge delay versus irradiance and AGC history, and verify burst/payload decoding. Compare all headset pairs with independent reference capture. Target ≤500 µs; maximum ≤1 ms for valid EEG-aligned intervals. |
 | Timing failure cases | Missed/duplicate frames, bad CRC, false starts, counter wrap, reset, occlusion, dropped Muse packets, and marker ambiguity produce correct flags and bounded/invalid holdover. No false claim of alignment after loss of anchors. |
 | EEG integrity | First use a signal source/phantom with 5 kΩ, 50 kΩ and 100 kΩ source impedances and deliberate imbalance. Compare passive harness with powered pod, audio, flash, gas heater and markers individually and together. Meet §6 noise/crosstalk targets before worn testing. |
 | Sensor validity | Each 1 Hz value represents a fresh conversion; preserve gas heater validity and light exposure settings. Test saturation, warm-up, disconnection, stale readings and nearby charger heat. |
-| Dock services | Correct enumeration/export/resume, file hashes and update recovery; electrode/Muse attachment mechanically excluded. Measure actual export time. |
-| Procurement | Every fitted part has an LCSC orderable C-number and enough confirmed supply; resolve microphone lifecycle, battery sourcing and the two-per-pod NAND quantity. |
+| Dock services | Sweep VBUS attach/detach timing, including VBUS arriving before 3V3_SYS, brownouts, bounce and charge-only cables. PB12 remains within electrical limits and selects the correct mode. Verify clean session closure, enumeration/export/resume, file hashes and update recovery; electrode/Muse attachment mechanically excluded. Measure actual export time. |
+| Procurement | Every fitted part has an LCSC orderable C-number and enough confirmed supply; resolve microphone lifecycle, battery sourcing and managed-NAND lifecycle. |
 
 The current dimensional target, supply inventory, and timing budget have not passed these tests. In particular, ≤1 ms Muse alignment may prove unattainable with the available analog AUX transfer function. A failed timing test requires a documented requirement/architecture review, not a change in how “accuracy” is reported.
 
 ### 13.2 Outstanding gates
 
 1. **Athena interface:** confirm contact mapping, references, limits, transfer function, and non-marker channel coupling. No fabricated safe-input limit or unverified pin bridging.
-2. **Fleet procurement:** source the STM32L452 and two SPI NAND devices per pod through LCSC; resolve microphone lifecycle and all currently unselected BOM groups including the cell.
+2. **Fleet procurement:** source the STM32L452 and one MKDV8GIL-AST per pod through LCSC; resolve microphone lifecycle and all currently unselected BOM groups including the cell.
 3. **Timing chain:** demonstrate hardware marker scheduling, clock-to-audio anchors, optical envelope, and Muse sub-sample fitting against the complete pairwise error budget.
-4. **Energy/storage:** replace allocations with measured averages/peaks, prove the cell's usable capacity above cutoff, and qualify SPI NAND ECC/bad-block management, stalls, reserve capacity and power interruption.
+4. **Energy/storage:** replace allocations with measured averages/peaks, prove the cell's usable capacity above cutoff, and qualify managed-NAND SPI latency, reported capacity, flush behavior and power interruption.
 5. **Fabrication:** complete exact-package pin review, QFN/WSON placement and stackup, leakage/protection selection, and service-harness interlock.
 
 The next design handoff must include a schematic, verified PCB outline/stackup, exact LCSC BOM with supply snapshot, CubeMX pin/clock report, battery/current worksheet, firmware memory map, marker calibration data, and the acceptance-test report. Until these gates close, label the hardware **engineering prototype**, even though the requirements in this document are fixed.
