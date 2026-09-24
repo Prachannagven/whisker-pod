@@ -240,7 +240,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "v2.0"
+      "sch_revision": "v2.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -524,27 +524,23 @@
         "via_drill": 0.2
       },
       {
-        "clearance": 0.1,
-        "name": "Gyro",
-        "pcb_color": "rgb(0, 0, 255)",
-        "priority": 8,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.1,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2
-      },
-      {
         "name": "I2C",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "tuning_profile": ""
       },
       {
         "name": "I2S",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": ""
+      },
+      {
+        "name": "Muse",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "tuning_profile": ""
       },
@@ -552,7 +548,7 @@
         "clearance": 0.1,
         "name": "Power",
         "pcb_color": "rgb(255, 255, 0)",
-        "priority": 4,
+        "priority": 6,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -560,20 +556,16 @@
         "via_drill": 0.2
       },
       {
-        "clearance": 0.1,
-        "name": "SWD",
-        "pcb_color": "rgb(255, 153, 0)",
-        "priority": 7,
+        "name": "SPI",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.1,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2
+        "tuning_profile": ""
       },
       {
         "clearance": 0.1,
-        "name": "Touch Point",
-        "pcb_color": "rgb(0, 255, 0)",
+        "name": "SWD",
+        "pcb_color": "rgb(255, 153, 0)",
         "priority": 9,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.1,
@@ -584,7 +576,7 @@
       {
         "name": "USB",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "tuning_profile": ""
       },
@@ -592,7 +584,7 @@
         "clearance": 0.1,
         "name": "VBAT",
         "pcb_color": "rgb(255, 0, 255)",
-        "priority": 3,
+        "priority": 5,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -603,7 +595,7 @@
         "clearance": 0.1,
         "name": "VBUS",
         "pcb_color": "rgb(0, 255, 255)",
-        "priority": 6,
+        "priority": 8,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -614,7 +606,7 @@
         "clearance": 0.1,
         "name": "VSYS",
         "pcb_color": "rgb(255, 0, 0)",
-        "priority": 5,
+        "priority": 7,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -629,7 +621,7 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
-        "netclass": "Default",
+        "netclass": "Power",
         "pattern": "MCP*"
       },
       {
@@ -637,7 +629,7 @@
         "pattern": "VBUS"
       },
       {
-        "netclass": "Touch Point",
+        "netclass": "Default",
         "pattern": "T*"
       },
       {
@@ -645,12 +637,8 @@
         "pattern": "GND"
       },
       {
-        "netclass": "Gyro",
+        "netclass": "I2C",
         "pattern": "I2C*"
-      },
-      {
-        "netclass": "Gyro",
-        "pattern": "LSM*"
       },
       {
         "netclass": "SWD",
@@ -662,11 +650,23 @@
       },
       {
         "netclass": "Power",
-        "pattern": "+1V8"
+        "pattern": "+3V3"
       },
       {
         "netclass": "VBAT",
         "pattern": "VBAT"
+      },
+      {
+        "netclass": "I2S",
+        "pattern": "I2S*"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "SPI*"
+      },
+      {
+        "netclass": "Muse",
+        "pattern": "MUSE*"
       }
     ]
   },
