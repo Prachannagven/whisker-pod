@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "whisker-pod")(type "KiCad")(uri "${KIPRJMOD}/whisker-pod-library/whisker-pod.pretty")(options "")(descr "Project footprints"))
+)
