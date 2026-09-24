@@ -1609,7 +1609,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(property "Footprint" "whisker-layout:SOT-23-6"
 				(at 1.27 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2790,7 +2790,7 @@
 					)
 				)
 			)
-			(property "Footprint" "whisker-pod:LGA-8_L3.0-W3.0-P0.80_BME688"
+			(property "Footprint" "whisker-layout:LGA-8_L3.0-W3.0-P0.80_BME688"
 				(at 0 -11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3052,7 +3052,7 @@
 					)
 				)
 			)
-			(property "Footprint" "whisker-pod:MIC-SMD_6P-L3.5-W2.7-P0.90-BL"
+			(property "Footprint" "whisker-layout:MIC-SMD_6P-L3.5-W2.7-P0.90-BL"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3289,7 +3289,7 @@
 					)
 				)
 			)
-			(property "Footprint" "whisker-pod:LGA-8_L6.0-W8.0-P1.27-TL"
+			(property "Footprint" "whisker-layout:LGA-8_L6.0-W8.0-P1.27-TL"
 				(at 0 -11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4553,7 +4553,7 @@
 					)
 				)
 			)
-			(property "Footprint" "whisker-pod:X2SON-4_L1.0-W1.0-P0.65-TL-EP"
+			(property "Footprint" "whisker-layout:X2SON-4_L1.0-W1.0-P0.65-TL-EP"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4772,7 +4772,7 @@
 					)
 				)
 			)
-			(property "Footprint" "whisker-pod:SENSOR-TG_TSOP38236"
+			(property "Footprint" "whisker-layout:SENSOR-TG_TSOP38236"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4955,7 +4955,7 @@
 					)
 				)
 			)
-			(property "Footprint" "whisker-pod:USB-C-SMD_XKB_U261-241N-4BC2LS"
+			(property "Footprint" "whisker-layout:USB-C-SMD_XKB_U261-241N-4BC2LS"
 				(at 0 -30.48 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5541,7 +5541,7 @@
 					)
 				)
 			)
-			(property "Footprint" "whisker-pod:SENSORS-SMD_VEML6030"
+			(property "Footprint" "whisker-layout:SENSORS-SMD_VEML6030"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5943,7 +5943,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:USB-C-SMD_XKB_U261-241N-4BC2LS"
+		(property "Footprint" "whisker-layout:USB-C-SMD_XKB_U261-241N-4BC2LS"
 			(at 53.34 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -6674,7 +6674,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
+		(property "Footprint" "whisker-layout:R_0201_0603Metric"
 			(at 20.32 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -6843,7 +6843,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+		(property "Footprint" "whisker-layout:SOT-23-6"
 			(at 50.8 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -7089,7 +7089,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "whisker-layout:TestPoint_Pad_D1.0mm"
 			(at 86.36 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -7191,7 +7191,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "whisker-layout:TestPoint_Pad_D1.0mm"
 			(at 93.98 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -7293,7 +7293,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "whisker-layout:TestPoint_Pad_D1.0mm"
 			(at 101.6 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -7425,7 +7425,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:QFN-20_L4.0-W4.0-P0.5-BL-EP"
+		(property "Footprint" "whisker-layout:QFN-20_L4.0-W4.0-P0.5-BL-EP"
 			(at 163.83 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -7923,7 +7923,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "whisker-layout:C_0805_2012Metric"
 			(at 125.73 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -8103,7 +8103,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "whisker-layout:C_0805_2012Metric"
 			(at 144.78 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -8283,7 +8283,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "whisker-layout:C_0805_2012Metric"
 			(at 163.83 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -8463,7 +8463,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 215.9 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -8634,7 +8634,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 238.76 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -8805,7 +8805,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 215.9 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -8976,7 +8976,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 238.76 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -9147,7 +9147,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 238.76 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -9318,7 +9318,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "whisker-layout:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 195.58 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9420,7 +9420,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "whisker-layout:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 207.01 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9522,7 +9522,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "whisker-layout:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 223.52 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9655,7 +9655,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:X2SON-4_L1.0-W1.0-P0.65-TL-EP"
+		(property "Footprint" "whisker-layout:X2SON-4_L1.0-W1.0-P0.65-TL-EP"
 			(at 284.48 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -9889,7 +9889,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "whisker-layout:C_0603_1608Metric"
 			(at 265.43 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -10069,7 +10069,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "whisker-layout:C_0603_1608Metric"
 			(at 300.99 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -10247,7 +10247,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder"
+		(property "Footprint" "whisker-layout:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder"
 			(at 344.17 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -10410,7 +10410,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 321.31 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -10615,7 +10615,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 367.03 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -10820,7 +10820,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 387.35 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -11056,7 +11056,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 265.43 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11227,7 +11227,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 285.75 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11398,7 +11398,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 307.34 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -11569,7 +11569,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 307.34 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -11740,7 +11740,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 341.63 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -11911,7 +11911,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 341.63 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12082,7 +12082,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 375.92 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -12253,7 +12253,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 375.92 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12425,7 +12425,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 396.24 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12626,7 +12626,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm"
+		(property "Footprint" "whisker-layout:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm"
 			(at 74.93 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -13783,7 +13783,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 21.59 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -13955,7 +13955,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 43.18 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -14135,7 +14135,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "whisker-layout:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 67.31 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -14237,7 +14237,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "whisker-layout:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 82.55 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -14339,7 +14339,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "whisker-layout:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 97.79 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -14441,7 +14441,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "whisker-layout:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 118.11 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -14543,7 +14543,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "whisker-layout:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 118.11 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -14645,7 +14645,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "whisker-layout:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 97.79 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -14748,7 +14748,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 21.59 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -14929,7 +14929,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 35.56 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -15110,7 +15110,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 49.53 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -15291,7 +15291,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 63.5 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -15472,7 +15472,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "whisker-layout:C_0603_1608Metric"
 			(at 78.74 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -15660,7 +15660,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:CRYSTAL-SMD_4P-L1.6-W1.2-BL"
+		(property "Footprint" "whisker-layout:CRYSTAL-SMD_4P-L1.6-W1.2-BL"
 			(at 40.64 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -15814,7 +15814,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:CRYSTAL-SMD_L1.6-W1.0"
+		(property "Footprint" "whisker-layout:CRYSTAL-SMD_L1.6-W1.0"
 			(at 104.14 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -15928,7 +15928,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 25.4 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -16108,7 +16108,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 55.88 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -16289,7 +16289,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 88.9 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -16470,7 +16470,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 119.38 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -16724,7 +16724,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:MIC-SMD_6P-L3.5-W2.7-P0.90-BL"
+		(property "Footprint" "whisker-layout:MIC-SMD_6P-L3.5-W2.7-P0.90-BL"
 			(at 193.04 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -16982,7 +16982,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 232.41 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -17154,7 +17154,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 252.73 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -17365,7 +17365,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:SENSORS-SMD_VEML6030"
+		(property "Footprint" "whisker-layout:SENSORS-SMD_VEML6030"
 			(at 335.28 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -17607,7 +17607,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 391.16 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -17817,7 +17817,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:LGA-8_L6.0-W8.0-P1.27-TL"
+		(property "Footprint" "whisker-layout:LGA-8_L6.0-W8.0-P1.27-TL"
 			(at 198.12 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -18087,7 +18087,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 163.83 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -18258,7 +18258,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 224.79 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -18429,7 +18429,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 248.92 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -18600,7 +18600,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 158.75 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -18772,7 +18772,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 222.25 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -18952,7 +18952,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 237.49 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -19133,7 +19133,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "whisker-layout:C_0603_1608Metric"
 			(at 252.73 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -19343,7 +19343,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:LGA-8_L3.0-W3.0-P0.80_BME688"
+		(property "Footprint" "whisker-layout:LGA-8_L3.0-W3.0-P0.80_BME688"
 			(at 314.96 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -19651,7 +19651,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 351.79 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -19822,7 +19822,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 374.65 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -19994,7 +19994,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 351.79 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -20174,7 +20174,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 374.65 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -20384,7 +20384,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:SENSOR-TG_TSOP38236"
+		(property "Footprint" "whisker-layout:SENSOR-TG_TSOP38236"
 			(at 170.18 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -20571,7 +20571,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 203.2 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -20781,7 +20781,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 250.19 241.3 0)
 			(hide yes)
 			(show_name no)
@@ -20910,7 +20910,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 257.81 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -21037,7 +21037,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 270.51 241.3 0)
 			(hide yes)
 			(show_name no)
@@ -21166,7 +21166,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+		(property "Footprint" "whisker-layout:R_01005_0402Metric"
 			(at 279.4 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -21296,7 +21296,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "whisker-layout:C_0201_0603Metric"
 			(at 290.83 251.46 0)
 			(hide yes)
 			(show_name no)
