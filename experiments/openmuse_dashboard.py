@@ -144,6 +144,7 @@ def run_stream(state: AppState) -> None:
                 with state.lock:
                     state.status = "connected"
                     state.message = "Connected; press Start to capture"
+                print("Muse configured. Live data is ready; press Start in the dashboard.")
                 while not state.stop_event.is_set() and client.is_connected:
                     await asyncio.sleep(0.1)
                 await MuseS.stop_streaming(client)
