@@ -147,10 +147,11 @@ HTML = r"""<!doctype html>
 const EEG=["EEG_TP9","EEG_AF7","EEG_AF8","EEG_TP10","AUX_1","AUX_2","AUX_3","AUX_4"], IMU=["ACC_X","ACC_Y","ACC_Z","GYRO_X","GYRO_Y","GYRO_Z"];
 function checks(id,names){document.getElementById(id).innerHTML=names.map((n,i)=>`<label><input type=checkbox id="${id}${i}" checked onchange="draw()">${n}</label>`).join('')};checks('eeg',EEG);checks('imu',IMU);
 async function api(path,body){let r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});return r.json()}
-async function findMuse(){let x=await api('/api/find');if(x.devices?.length)document.getElementById('address').value=x.devices[0].address;document.getElementById('message').textContent=x.message||JSON.stringify(x.devices)}
-async function connectMuse(){let x=await api('/api/connect',{address:document.getElementById('address').value});document.getElementById('message').textContent=x.message||''}
-async function startCapture(){let x=await api('/api/start');document.getElementById('message').textContent=x.message||''}
-async function stopCapture(){let x=await api('/api/stop');document.getElementById('message').textContent=x.message||''}
+function setMessage(text){document.getElementById('message').textContent=text}
+async function findMuse(){setMessage('Searching for Muse devices...');try{let x=await api('/api/find',{});if(x.devices?.length)document.getElementById('address').value=x.devices[0].address;setMessage(x.message||JSON.stringify(x.devices))}catch(e){setMessage('Discovery failed: '+e)}}
+async function connectMuse(){setMessage('Connecting...');try{let x=await api('/api/connect',{address:document.getElementById('address').value});setMessage(x.message||'')}catch(e){setMessage('Connection request failed: '+e)}}
+async function startCapture(){setMessage('Starting capture...');try{let x=await api('/api/start',{});setMessage(x.message||'')}catch(e){setMessage('Start failed: '+e)}}
+async function stopCapture(){setMessage('Stopping capture...');try{let x=await api('/api/stop',{});setMessage(x.message||'')}catch(e){setMessage('Stop failed: '+e)}}
 function plot(id,data,names,group){let c=document.getElementById(id),ctx=c.getContext('2d'),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio;ctx.clearRect(0,0,w,h);if(!data.length)return;let active=names.map((_,i)=>document.getElementById(group+i).checked),t=data.map(x=>x[0]),t0=t[t.length-1],xs=t.map(x=>(x-t0)*w/5),vals=names.map((_,i)=>data.map(x=>x[i+1]));let lo=Infinity,hi=-Infinity;vals.forEach((v,i)=>{if(active[i])v.forEach(x=>{lo=Math.min(lo,x);hi=Math.max(hi,x)})});if(!isFinite(lo))return;if(hi==lo){hi++;lo--}ctx.font='12px system-ui';names.forEach((n,i)=>{if(!active[i])return;ctx.beginPath();vals[i].forEach((v,k)=>{let y=h-(v-lo)/(hi-lo)*h; k?ctx.lineTo(xs[k]+w,y):ctx.moveTo(xs[k]+w,y)});ctx.strokeStyle=`hsl(${i*360/names.length},80%,65%)`;ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.fillText(n,8,16+i*15)});}
 let latest={eeg:[],imu:[]};function draw(){plot('eegPlot',latest.eeg,EEG,'eeg');plot('imuPlot',latest.imu,IMU,'imu')};async function poll(){let x=await api('/api/data');latest=x;document.getElementById('status').textContent=x.status+(x.recording?' / capturing':'');if(x.message)document.getElementById('message').textContent=x.message;draw()}setInterval(poll,200);window.onresize=draw;poll();
 </script></body></html>"""
@@ -187,9 +188,12 @@ def make_handler(state: AppState):
         def do_POST(self):
             path, data = urlparse(self.path).path, self.body()
             if path == "/api/find":
-                import OpenMuse
-                devices = OpenMuse.find_muse(verbose=False)
-                self.send_json({"devices": devices, "message": "Select a device and press Connect"})
+                try:
+                    import OpenMuse
+                    devices = OpenMuse.find_muse(timeout=10, verbose=False)
+                    self.send_json({"devices": devices, "message": "Select a device and press Connect"})
+                except Exception as exc:
+                    self.send_json({"devices": [], "message": f"Discovery failed: {exc}"}, 500)
             elif path == "/api/connect":
                 with state.lock:
                     if state.status in ("connecting", "connected"):
