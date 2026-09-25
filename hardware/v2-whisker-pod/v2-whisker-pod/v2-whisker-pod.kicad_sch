@@ -3188,6 +3188,208 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "whisker-pod:IRM-H638T_TR2"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "CGQ"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "IRM-H638T/TR2"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "whisker-pod:SENSOR-SMD_IRM-H638T-TR2-TL"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://lcsc.com/product-detail/Infrared-Sensors_IRM-H638T-TR2_C91447.html"
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "IRM-H638T/TR2"
+				(at 0 -27.94 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "EVERLIGHT(亿光)"
+				(at 0 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "IRM-H638T/TR2"
+				(at 0 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC Part" "C91447"
+				(at 0 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Infrared remote receiver"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "IRM-H638T_TR2_0_1"
+				(rectangle
+					(start -2.54 3.81)
+					(end 6.86 -6.1)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(arc
+					(start 6.86 1.52)
+					(mid 9.4 -1.02)
+					(end 6.86 -3.56)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 5.08)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -5.08 0)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "whisker-pod:MKDV8GIL-AST"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -4671,189 +4873,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "whisker-pod:TSOP38238"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 4.318 5.842 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TSOP38238"
-				(at 1.778 -6.858 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "whisker-pod:SENSOR-TG_TSOP38236"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://lcsc.com/product-detail/Infrared-Receivers_VISHAY_TSOP38238_TSOP38238_C141632.html"
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "VISHAY(威世)"
-				(at 0 -15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "TSOP38238"
-				(at 0 -17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC Part" "C141632"
-				(at 0 -20.32 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Infrared remote receiver"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TSOP38238_0_1"
-				(rectangle
-					(start -2.54 5.08)
-					(end 5.84 -5.59)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(circle
-					(center -1.78 4.32)
-					(radius 0.38)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin unspecified line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -5.08 -2.54 0)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -5.08 2.54 0)
-					(length 2.54)
-					(name "VS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "whisker-pod:U261-241N-4BC2LS"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -6152,6 +6171,12 @@
 		(uuid "a9d527fb-a03e-4793-b00a-05f6cde8e904")
 	)
 	(junction
+		(at 144.145 168.91)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "acfc89d2-a172-4462-acc7-f4bb6cf6e0ff")
+	)
+	(junction
 		(at 247.015 120.65)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6691,16 +6716,6 @@
 	)
 	(wire
 		(pts
-			(xy 153.035 165.735) (xy 147.955 165.735)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2bf2639d-a1bc-47e1-8457-71c76be22da6")
-	)
-	(wire
-		(pts
 			(xy 248.92 106.68) (xy 251.46 106.68)
 		)
 		(stroke
@@ -6798,16 +6813,6 @@
 			(type default)
 		)
 		(uuid "35400254-979c-45bd-9bdd-57c43050e4f5")
-	)
-	(wire
-		(pts
-			(xy 153.035 160.655) (xy 147.955 160.655)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "359ad2b5-d4a2-4628-8b6c-cbb2d43f87f3")
 	)
 	(wire
 		(pts
@@ -7068,6 +7073,16 @@
 			(type default)
 		)
 		(uuid "4fabe9ae-db27-42fe-b146-cb09e1a76bff")
+	)
+	(wire
+		(pts
+			(xy 142.875 168.91) (xy 144.145 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4fbe5d04-25c7-4386-b47c-5b5fdfcac896")
 	)
 	(wire
 		(pts
@@ -7371,6 +7386,16 @@
 	)
 	(wire
 		(pts
+			(xy 142.875 160.02) (xy 142.875 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67e4f90e-4147-46cc-b89b-97f46d6dee23")
+	)
+	(wire
+		(pts
 			(xy 218.44 20.955) (xy 218.44 23.495)
 		)
 		(stroke
@@ -7631,13 +7656,23 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 159.385) (xy 128.27 161.925)
+			(xy 153.035 154.305) (xy 153.035 156.845)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "82d9e640-8740-4765-9ce1-77252df7a405")
+	)
+	(wire
+		(pts
+			(xy 153.035 165.735) (xy 153.035 161.925)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83241bc5-81a6-4c67-9985-bcf4caa9f027")
 	)
 	(wire
 		(pts
@@ -7798,6 +7833,16 @@
 			(type default)
 		)
 		(uuid "8df92fb2-02b4-4d60-8d43-92c8f93ab8ea")
+	)
+	(wire
+		(pts
+			(xy 142.875 154.94) (xy 142.875 154.305)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e627406-2952-48fc-aafd-103e859f1483")
 	)
 	(wire
 		(pts
@@ -8011,6 +8056,16 @@
 	)
 	(wire
 		(pts
+			(xy 144.145 168.91) (xy 144.145 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e1e67b1-f807-4053-b9f8-a5b3ca70deda")
+	)
+	(wire
+		(pts
 			(xy 193.675 73.66) (xy 193.675 80.01)
 		)
 		(stroke
@@ -8158,6 +8213,16 @@
 			(type default)
 		)
 		(uuid "aa16c187-ead5-46c4-bcdb-d022ddcbce14")
+	)
+	(wire
+		(pts
+			(xy 144.145 170.18) (xy 144.145 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aaefafe4-ca4f-4494-8ff1-5d715ddbc80a")
 	)
 	(wire
 		(pts
@@ -8971,16 +9036,6 @@
 	)
 	(wire
 		(pts
-			(xy 147.955 163.195) (xy 150.495 163.195)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8347121-9055-4209-baf1-09521b731687")
-	)
-	(wire
-		(pts
 			(xy 244.475 24.13) (xy 254.635 24.13)
 		)
 		(stroke
@@ -9051,16 +9106,6 @@
 	)
 	(wire
 		(pts
-			(xy 153.035 158.115) (xy 153.035 160.655)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1730b84-dd16-4224-91eb-22c503e1d21e")
-	)
-	(wire
-		(pts
 			(xy 233.045 121.285) (xy 231.775 121.285)
 		)
 		(stroke
@@ -9121,13 +9166,13 @@
 	)
 	(wire
 		(pts
-			(xy 153.035 168.275) (xy 153.035 165.735)
+			(xy 144.145 166.37) (xy 142.875 166.37)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fd1c2791-43a4-4a06-80c5-657e61985026")
+		(uuid "fed0278d-3f27-41d7-a07f-5c37dd35ea16")
 	)
 	(wire
 		(pts
@@ -9459,7 +9504,7 @@
 	)
 	(global_label "IR_OUT"
 		(shape input)
-		(at 150.495 163.195 0)
+		(at 142.875 163.83 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9469,7 +9514,7 @@
 		)
 		(uuid "3a25a196-02e6-488f-9393-1ffce2dad358")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 159.9512 163.195 0)
+			(at 152.3312 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11055,7 +11100,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "02c1f734-4558-4fdd-8d2a-4665e2a44f75")
-		(property "Reference" "R12"
+		(property "Reference" "R13"
 			(at 24.13 131.445 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11152,7 +11197,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "R12")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -11169,7 +11214,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "03185082-97e8-4fbb-a312-408f8de3d5ac")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR057"
 			(at 154.305 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -11229,7 +11274,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR050")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -11246,7 +11291,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "040dea5c-015b-483b-9d0b-76f26e832d69")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR055"
 			(at 266.7 145.415 0)
 			(hide yes)
 			(show_name no)
@@ -11306,7 +11351,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR048")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -11400,7 +11445,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1003723d-087a-4075-9da4-59491f177082")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR035"
 			(at 248.92 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -11460,7 +11505,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR066")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -11674,7 +11719,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "16655940-28d5-4d0c-ba83-d3d7872aafac")
-		(property "Reference" "C21"
+		(property "Reference" "C23"
 			(at 36.195 179.705 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11738,7 +11783,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C21")
+					(reference "C23")
 					(unit 1)
 				)
 			)
@@ -11755,7 +11800,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1821c653-fd8d-4996-b263-01aba6fd55fb")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR045"
 			(at 238.76 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -11815,7 +11860,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR068")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -11914,7 +11959,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "19425a46-023d-46fd-a61e-6ed41875ca3e")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR050"
 			(at 154.305 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -11974,7 +12019,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR043")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -12107,7 +12152,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "216fd745-26a7-42b4-bf55-521d5c742020")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR063"
 			(at 109.855 184.785 0)
 			(hide yes)
 			(show_name no)
@@ -12167,7 +12212,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR054")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -12381,7 +12426,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "276b39c1-f046-447f-850e-c61b41167a9e")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR065"
 			(at 43.815 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -12441,7 +12486,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR056")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -13152,7 +13197,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "320753e9-b77c-46ab-b000-fdca747b5230")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR040"
 			(at 274.32 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -13212,7 +13257,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR065")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -13307,7 +13352,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3a23e2fa-3bf3-4039-878b-f05a6bf4ee61")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR068"
 			(at 142.24 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13367,7 +13412,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR059")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -13384,7 +13429,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3a6b752d-639e-45dc-8ca2-2de69f65ff10")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR036"
 			(at 161.925 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13444,7 +13489,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR034")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -13461,7 +13506,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "42fb39c3-f745-4f2b-af6b-ed05aa40f652")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR043"
 			(at 175.895 112.395 0)
 			(hide yes)
 			(show_name no)
@@ -13521,7 +13566,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR038")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -13538,7 +13583,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "430d4c5e-c85e-4691-830a-6a37c73f088e")
-		(property "Reference" "C20"
+		(property "Reference" "C22"
 			(at 14.605 179.705 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13602,7 +13647,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C20")
+					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -13619,7 +13664,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "44670511-b1ae-414e-9742-bbed854bbfd0")
-		(property "Reference" "C16"
+		(property "Reference" "C17"
 			(at 205.74 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13683,7 +13728,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C16")
+					(reference "C17")
 					(unit 1)
 				)
 			)
@@ -13700,7 +13745,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "44aa0fbe-6b62-419c-9c8f-83b9946ebe25")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR049"
 			(at 247.015 123.825 0)
 			(hide yes)
 			(show_name no)
@@ -13760,7 +13805,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR042")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -13777,7 +13822,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "44e444df-2f72-4871-9454-44b931b49106")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR034"
 			(at 238.76 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -13837,7 +13882,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR067")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -13854,7 +13899,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4872a2ad-6aaa-4e85-8d47-11e4bd6a6c36")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR052"
 			(at 193.04 125.095 0)
 			(hide yes)
 			(show_name no)
@@ -13914,7 +13959,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR045")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -14034,7 +14079,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4ba84bb3-46b6-457e-81bd-c0cbda402d3d")
-		(property "Reference" "U10"
+		(property "Reference" "U5"
 			(at 267.335 97.155 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14141,7 +14186,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "U10")
+					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -14158,7 +14203,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4bf30433-9799-4396-819c-0fdd483a4e12")
-		(property "Reference" "TP9"
+		(property "Reference" "TP6"
 			(at 213.36 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14220,7 +14265,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "TP9")
+					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -14502,6 +14547,126 @@
 		)
 	)
 	(symbol
+		(lib_id "whisker-pod:IRM-H638T_TR2")
+		(at 135.255 166.37 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5002f9cf-70ae-403d-b6b8-08cfa9c436f2")
+		(property "Reference" "U9"
+			(at 135.255 159.385 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "IR-SENSOR"
+			(at 127.635 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "whisker-pod:SENSOR-SMD_IRM-H638T-TR2-TL"
+			(at 135.255 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Infrared-Sensors_IRM-H638T-TR2_C91447.html"
+			(at 135.255 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "IRM-H638T/TR2"
+			(at 135.255 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "EVERLIGHT(亿光)"
+			(at 135.255 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "IRM-H638T/TR2"
+			(at 135.255 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C91447"
+			(at 135.255 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "363258a5-bbe9-4be6-8807-2c5bc6a42f2f")
+		)
+		(pin "4"
+			(uuid "022a6a23-9dda-45a0-995a-2e510d9e42f7")
+		)
+		(pin "1"
+			(uuid "d07c96e2-394d-401e-826c-77c11136bc63")
+		)
+		(pin "3"
+			(uuid "93910394-51bd-4435-bff1-def5abbe3347")
+		)
+		(instances
+			(project "v2-whisker-pod"
+				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
+					(reference "U9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VBUS")
 		(at 186.69 20.955 0)
 		(unit 1)
@@ -14589,7 +14754,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "53d9a7e2-6c2a-4467-8148-6e2e8e38167a")
-		(property "Reference" "C18"
+		(property "Reference" "C19"
 			(at 279.4 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14653,7 +14818,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C18")
+					(reference "C19")
 					(unit 1)
 				)
 			)
@@ -14671,7 +14836,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "541619f4-1ad5-4e27-90ac-74fc6f38525c")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR041"
 			(at 226.06 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -14731,7 +14896,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR061")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -14739,7 +14904,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 153.035 168.275 0)
+		(at 144.145 170.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14748,8 +14913,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "55b6c66c-e5e7-4ac9-803a-04411654bf82")
-		(property "Reference" "#PWR053"
-			(at 153.035 174.625 0)
+		(property "Reference" "#PWR062"
+			(at 144.145 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14760,7 +14925,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 153.035 172.085 0)
+			(at 144.145 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14770,7 +14935,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 153.035 168.275 0)
+			(at 144.145 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14781,7 +14946,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 153.035 168.275 0)
+			(at 144.145 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14792,7 +14957,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 153.035 168.275 0)
+			(at 144.145 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14808,7 +14973,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR053")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -14902,7 +15067,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "577a20fc-e555-48e0-8915-707c43e79cbd")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR037"
 			(at 175.895 102.235 0)
 			(hide yes)
 			(show_name no)
@@ -14962,7 +15127,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR035")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -14979,7 +15144,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "583684f3-6a59-4034-9e08-bc9cdaf67861")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR044"
 			(at 214.63 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -15039,7 +15204,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR060")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -15243,7 +15408,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5adaf6cd-625f-4fc9-9caf-2d27cc87d77f")
-		(property "Reference" "C17"
+		(property "Reference" "C18"
 			(at 269.24 130.8162 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15307,7 +15472,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C17")
+					(reference "C18")
 					(unit 1)
 				)
 			)
@@ -15427,7 +15592,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5d8b9e08-1f35-4e1c-b37f-677c39ecb4d0")
-		(property "Reference" "R9"
+		(property "Reference" "R10"
 			(at 250.19 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15524,7 +15689,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "R9")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -15620,7 +15785,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "633b71fb-d074-46e6-b4a4-d9c37ecc9e64")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR058"
 			(at 233.045 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -15680,7 +15845,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR051")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -15854,7 +16019,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "669c302d-db8e-4338-a79f-9437457a0631")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR038"
 			(at 66.04 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -15914,7 +16079,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR036")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -16008,7 +16173,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6af135b5-f8af-4ad5-a4e6-d0051ebcec16")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR051"
 			(at 170.18 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -16068,7 +16233,121 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR044")
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 142.875 157.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6ba76701-989d-4991-b46e-7c9650684e42")
+		(property "Reference" "R14"
+			(at 143.51 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100"
+			(at 143.51 158.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_01005_0402Metric"
+			(at 142.875 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.875 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 142.875 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Robu SKU" "R135834"
+			(at 142.875 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Brand" "Yageo"
+			(at 142.875 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C2766393"
+			(at 142.875 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba9db8f6-630a-4c65-a8c8-ca3e46898443")
+		)
+		(pin "2"
+			(uuid "a02aa625-a6ce-47cd-b831-7d5da7d76867")
+		)
+		(instances
+			(project "v2-whisker-pod"
+				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -16163,7 +16442,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6f81175a-2269-4b6e-b1e7-db2d14ccc6f2")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR066"
 			(at 26.67 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -16223,7 +16502,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR057")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -16435,7 +16714,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "79439b68-ebff-4665-8a33-9043f9930b26")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR046"
 			(at 133.985 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -16495,7 +16774,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR039")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -16512,7 +16791,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7f35f1d3-ba84-47c2-9383-14f3301dd07e")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR053"
 			(at 266.7 125.095 0)
 			(hide yes)
 			(show_name no)
@@ -16572,7 +16851,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR046")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -16590,7 +16869,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8027fd9c-df0e-4579-a24b-84366de014be")
-		(property "Reference" "C15"
+		(property "Reference" "C16"
 			(at 195.58 130.8162 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16654,7 +16933,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C15")
+					(reference "C16")
 					(unit 1)
 				)
 			)
@@ -16748,7 +17027,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8a0e4316-24c1-42d3-9526-6bb817d2d768")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR042"
 			(at 105.41 111.125 0)
 			(hide yes)
 			(show_name no)
@@ -16808,7 +17087,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR040")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -16949,7 +17228,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8dcc5bec-7620-4f3c-9b5c-68c638975e27")
-		(property "Reference" "R13"
+		(property "Reference" "R7"
 			(at 244.475 97.155 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17046,7 +17325,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "R13")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -17054,7 +17333,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 128.27 164.465 0)
+		(at 153.035 159.385 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17062,10 +17341,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8f6eb4a8-4807-4a51-b1d4-5495d0ed9834")
-		(property "Reference" "C22"
-			(at 130.81 163.2012 0)
+		(property "Reference" "C20"
+			(at 154.94 158.115 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17075,8 +17353,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
-			(at 130.81 165.7412 0)
+		(property "Value" "10u"
+			(at 154.94 160.655 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17087,7 +17365,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
-			(at 128.27 164.465 0)
+			(at 153.035 159.385 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17098,7 +17376,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 164.465 0)
+			(at 153.035 159.385 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17109,7 +17387,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 128.27 164.465 0)
+			(at 153.035 159.385 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17128,7 +17406,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C22")
+					(reference "C20")
 					(unit 1)
 				)
 			)
@@ -17338,7 +17616,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "984420ce-4a81-4c56-aa20-d44de392ff0b")
-		(property "Reference" "R8"
+		(property "Reference" "R9"
 			(at 245.11 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17435,7 +17713,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "R8")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -17452,7 +17730,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "99f35957-cebc-4a89-a425-0b68512e1e11")
-		(property "Reference" "R10"
+		(property "Reference" "R11"
 			(at 168.275 125.095 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17549,7 +17827,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "R10")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -17799,7 +18077,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9ee945eb-144d-4331-a040-3dc9a685a027")
-		(property "Reference" "C23"
+		(property "Reference" "C14"
 			(at 233.68 99.695 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17863,7 +18141,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C23")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -17958,7 +18236,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a28edbfb-0535-441a-8e7a-dd1e43ff3991")
-		(property "Reference" "U9"
+		(property "Reference" "U10"
 			(at 144.018 181.102 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18059,7 +18337,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "U9")
+					(reference "U10")
 					(unit 1)
 				)
 			)
@@ -18153,7 +18431,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a5e4e082-3442-43f8-b0fe-fa70dcb4b1b6")
-		(property "Reference" "R11"
+		(property "Reference" "R12"
 			(at 173.355 125.095 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18250,7 +18528,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "R11")
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -18345,7 +18623,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "aa68debd-850e-427f-82a7-f77bb94e568c")
-		(property "Reference" "C14"
+		(property "Reference" "C15"
 			(at 178.435 102.2412 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18409,7 +18687,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C14")
+					(reference "C15")
 					(unit 1)
 				)
 			)
@@ -18426,7 +18704,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ad646b91-c270-4b9d-82b2-07629ad1b4f1")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR054"
 			(at 193.04 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -18486,7 +18764,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR047")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -19025,7 +19303,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b9b11790-be0b-4961-9510-2cd9ec7815a9")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR047"
 			(at 248.92 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -19085,7 +19363,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR064")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -19103,7 +19381,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c03d3d2e-a5af-4ae5-beba-6029ca442bc3")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR064"
 			(at 142.24 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -19163,7 +19441,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR055")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -19180,7 +19458,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c6e957dc-8c74-4b34-bb32-28f19398c80c")
-		(property "Reference" "TP10"
+		(property "Reference" "TP7"
 			(at 217.805 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19242,7 +19520,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "TP10")
+					(reference "TP7")
 					(unit 1)
 				)
 			)
@@ -19259,7 +19537,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cd1d705b-0e8f-468c-89f9-e8e4e8666129")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR039"
 			(at 76.2 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -19330,7 +19608,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR037")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -19425,7 +19703,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cebc54b8-eae6-4fe7-9864-ab3e4bda5131")
-		(property "Reference" "U7"
+		(property "Reference" "U8"
 			(at 78.3433 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19663,7 +19941,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "U7")
+					(reference "U8")
 					(unit 1)
 				)
 			)
@@ -19741,124 +20019,6 @@
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
 					(reference "#PWR03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "whisker-pod:TSOP38238")
-		(at 142.875 163.195 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d0ad9f3d-5c6d-4b42-9077-f7a9e1f73f7f")
-		(property "Reference" "U8"
-			(at 142.875 156.845 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TSOP38238"
-			(at 135.89 170.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "whisker-pod:SENSOR-TG_TSOP38236"
-			(at 142.875 173.355 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Infrared-Receivers_VISHAY_TSOP38238_TSOP38238_C141632.html"
-			(at 142.875 175.895 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 142.875 163.195 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "VISHAY(威世)"
-			(at 142.875 178.435 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TSOP38238"
-			(at 142.875 180.975 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C141632"
-			(at 142.875 183.515 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "519b76d5-28a1-4b4a-8b71-601f1b34cf31")
-		)
-		(pin "3"
-			(uuid "085d288b-462e-4bcc-9cc7-2cb495eaae64")
-		)
-		(pin "2"
-			(uuid "69448f28-333b-4eed-9135-1477f5227814")
-		)
-		(instances
-			(project "v2-whisker-pod"
-				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "U8")
 					(unit 1)
 				)
 			)
@@ -20254,7 +20414,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dda03fe3-1569-46ef-9458-d9b59b8bcc7f")
-		(property "Reference" "U5"
+		(property "Reference" "U6"
 			(at 161.29 123.825 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20367,7 +20527,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "U5")
+					(reference "U6")
 					(unit 1)
 				)
 			)
@@ -20680,7 +20840,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e2f2757f-65f3-46b5-b23d-b89e8e88852f")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR048"
 			(at 233.045 123.825 0)
 			(hide yes)
 			(show_name no)
@@ -20740,7 +20900,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR041")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -20748,7 +20908,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 128.27 167.005 0)
+		(at 153.035 165.735 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20757,8 +20917,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e5bf7f5a-7458-4781-a556-39050d2e1614")
-		(property "Reference" "#PWR063"
-			(at 128.27 173.355 0)
+		(property "Reference" "#PWR061"
+			(at 153.035 172.085 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20769,7 +20929,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 128.27 170.815 0)
+			(at 153.035 169.545 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20779,7 +20939,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 167.005 0)
+			(at 153.035 165.735 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20790,7 +20950,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 167.005 0)
+			(at 153.035 165.735 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20801,7 +20961,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 128.27 167.005 0)
+			(at 153.035 165.735 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20817,7 +20977,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR063")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -20834,7 +20994,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e98523db-210b-4b1e-9018-3c160c8eac68")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR056"
 			(at 139.7 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -20894,7 +21054,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR049")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -21001,7 +21161,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "eb727a04-6180-4372-b858-24b97a745a81")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR067"
 			(at 71.12 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -21061,7 +21221,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR058")
+					(reference "#PWR067")
 					(unit 1)
 				)
 			)
@@ -21078,7 +21238,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ee7af842-b6a6-4242-9922-f882dfc90d3e")
-		(property "Reference" "U6"
+		(property "Reference" "U7"
 			(at 238.76 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21191,7 +21351,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "U6")
+					(reference "U7")
 					(unit 1)
 				)
 			)
@@ -21276,7 +21436,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 128.27 159.385 0)
+		(at 153.035 154.305 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21285,8 +21445,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f25c2613-e485-45cb-a181-9b6b6b77edf0")
-		(property "Reference" "#PWR062"
-			(at 128.27 163.195 0)
+		(property "Reference" "#PWR060"
+			(at 153.035 158.115 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21297,7 +21457,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 127.635 155.575 0)
+			(at 152.4 150.495 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21307,7 +21467,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 159.385 0)
+			(at 153.035 154.305 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21318,7 +21478,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 159.385 0)
+			(at 153.035 154.305 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21329,7 +21489,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 128.27 159.385 0)
+			(at 153.035 154.305 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21345,7 +21505,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR062")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -21430,7 +21590,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 153.035 158.115 0)
+		(at 142.875 154.305 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21439,8 +21599,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f64c47eb-c4fc-4f27-aed7-870a0ee11c84")
-		(property "Reference" "#PWR052"
-			(at 153.035 161.925 0)
+		(property "Reference" "#PWR059"
+			(at 142.875 158.115 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21451,7 +21611,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 152.4 154.305 0)
+			(at 142.24 150.495 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21461,7 +21621,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 153.035 158.115 0)
+			(at 142.875 154.305 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21472,7 +21632,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 153.035 158.115 0)
+			(at 142.875 154.305 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21483,7 +21643,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 153.035 158.115 0)
+			(at 142.875 154.305 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21499,7 +21659,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR052")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -21675,7 +21835,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f8b80757-9a6e-49c1-b6be-0f0fd35ac7eb")
-		(property "Reference" "R7"
+		(property "Reference" "R8"
 			(at 106.045 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21772,7 +21932,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "R7")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -21790,7 +21950,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fd1fcc6c-6402-4bed-a2b1-846fcdcc2624")
-		(property "Reference" "C19"
+		(property "Reference" "C21"
 			(at 46.99 177.8062 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21854,7 +22014,7 @@
 		(instances
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "C19")
+					(reference "C21")
 					(unit 1)
 				)
 			)
