@@ -125,14 +125,33 @@ def run_stream(state: AppState) -> None:
             async with bleak.BleakClient(address, timeout=15.0) as client:
                 with state.lock:
                     state.message = "BLE connected; configuring preset p1041..."
-                callbacks = {uuid: receive for uuid in MuseS.DATA_CHARACTERISTICS}
-                await MuseS.connect_and_initialize(client, "p1041", callbacks, verbose=True)
+
+                # Configure the headset before subscribing to the high-rate data
+                # characteristics. OpenMuse's shared connection helper subscribes
+                # first; on Athena firmware 3.1.19 the resulting callbacks can keep
+                # its post-initialization wait from making progress.
+                try:
+                    await asyncio.wait_for(
+                        MuseS.initialize_device(client, "p1041", verbose=True),
+                        timeout=8.0,
+                    )
+                except TimeoutError:
+                    with state.lock:
+                        state.message = "Preset command timed out; attempting data subscription"
+
+                for uuid in MuseS.DATA_CHARACTERISTICS:
+                    await client.start_notify(uuid, receive)
                 with state.lock:
                     state.status = "connected"
                     state.message = "Connected; press Start to capture"
                 while not state.stop_event.is_set() and client.is_connected:
                     await asyncio.sleep(0.1)
                 await MuseS.stop_streaming(client)
+                for uuid in MuseS.DATA_CHARACTERISTICS:
+                    try:
+                        await client.stop_notify(uuid)
+                    except Exception:
+                        pass
                 with state.lock:
                     if state.status != "error":
                         state.status = "disconnected"
