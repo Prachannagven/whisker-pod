@@ -48,8 +48,8 @@ class AppState:
         self.imu_file = (self.output_dir / f"muse_accgyro_{stamp}.csv").open("w", newline="", encoding="utf-8")
         self.eeg_writer = csv.writer(self.eeg_file)
         self.imu_writer = csv.writer(self.imu_file)
-        self.eeg_writer.writerow(["lsl_time", *EEG_CHANNELS])
-        self.imu_writer.writerow(["lsl_time", *IMU_CHANNELS])
+        self.eeg_writer.writerow(["unix_time", *EEG_CHANNELS])
+        self.imu_writer.writerow(["unix_time", *IMU_CHANNELS])
 
     def stop_files(self) -> None:
         for f in (self.eeg_file, self.imu_file):
@@ -62,35 +62,18 @@ def run_stream(state: AppState) -> None:
     try:
         import bleak
         import numpy as np
-        from mne_lsl.lsl import StreamInfo, StreamOutlet, local_clock
         from OpenMuse.decode import make_timestamps, parse_message
         from OpenMuse.muse import MuseS
         from OpenMuse.utils import get_utc_timestamp
     except ImportError as exc:
         with state.lock:
-            state.status, state.message = "error", f"Install OpenMuse and mne-lsl: {exc}"
+            state.status, state.message = "error", f"Install OpenMuse: {exc}"
         return
 
     with state.lock:
         address = state.address
         state.status = "connecting"
 
-    def outlet(name: str, stream_type: str, channels: list[str], rate: float):
-        info = StreamInfo(
-            name=f"Muse-{name} ({address})",
-            stype=stream_type,
-            n_channels=len(channels),
-            sfreq=rate,
-            dtype="float32",
-            source_id=f"{address}_{name.lower()}",
-        )
-        nodes = info.desc.append_child("channels")
-        for channel in channels:
-            nodes.append_child("channel").append_child_value("label", channel)
-        return StreamOutlet(info)
-
-    eeg_outlet = outlet("EEG", "EEG", EEG_CHANNELS, 256.0)
-    imu_outlet = outlet("ACCGYRO", "ACCGYRO", IMU_CHANNELS, 52.0)
     clocks = {
         "EEG": [None, 0, 0, 0],
         "ACCGYRO": [None, 0, 0, 0],
@@ -105,9 +88,9 @@ def run_stream(state: AppState) -> None:
                 state.message = f"Packet decode error: {exc}"
             return
 
-        for kind, channels, target, lsl_out, rate in (
-            ("EEG", EEG_CHANNELS, state.eeg, eeg_outlet, 256.0),
-            ("ACCGYRO", IMU_CHANNELS, state.imu, imu_outlet, 52.0),
+        for kind, channels, target, rate in (
+            ("EEG", EEG_CHANNELS, state.eeg, 256.0),
+            ("ACCGYRO", IMU_CHANNELS, state.imu, 52.0),
         ):
             packet_list = packets.get(kind, [])
             if not packet_list:
@@ -122,14 +105,13 @@ def run_stream(state: AppState) -> None:
                 continue
 
             samples = np.asarray(array[:, 1:], dtype=np.float32)
-            now = local_clock()
-            lsl_times = now - np.arange(len(samples) - 1, -1, -1) / rate
-            lsl_out.push_chunk(samples, timestamp=lsl_times, pushThrough=True)
+            now = time.time()
+            sample_times = now - np.arange(len(samples) - 1, -1, -1) / rate
             with state.lock:
                 if not state.recording:
                     continue
                 writer = state.eeg_writer if kind == "EEG" else state.imu_writer
-                for values, ts in zip(samples, lsl_times):
+                for values, ts in zip(samples, sample_times):
                     row = [float(ts), *[float(x) for x in values]]
                     target.append(row)
                     if writer:
@@ -141,6 +123,8 @@ def run_stream(state: AppState) -> None:
     async def connect() -> None:
         try:
             async with bleak.BleakClient(address, timeout=15.0) as client:
+                with state.lock:
+                    state.message = "BLE connected; configuring preset p1041..."
                 callbacks = {uuid: receive for uuid in MuseS.DATA_CHARACTERISTICS}
                 await MuseS.connect_and_initialize(client, "p1041", callbacks, verbose=True)
                 with state.lock:
