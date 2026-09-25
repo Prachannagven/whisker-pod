@@ -9,6 +9,7 @@ saves decoded CSV files only while Capture is running.
 from __future__ import annotations
 
 import argparse
+import asyncio
 import csv
 import json
 import threading
@@ -17,7 +18,6 @@ from collections import deque
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
 from urllib.parse import urlparse
 
 EEG_CHANNELS = ["EEG_TP9", "EEG_AF7", "EEG_AF8", "EEG_TP10", "AUX_1", "AUX_2", "AUX_3", "AUX_4"]
@@ -33,8 +33,7 @@ class AppState:
         self.message = ""
         self.recording = False
         self.stream_thread: threading.Thread | None = None
-        self.eeg_inlet: Any = None
-        self.imu_inlet: Any = None
+        self.stop_event = threading.Event()
         self.eeg_file = None
         self.imu_file = None
         self.eeg_writer = None
@@ -61,8 +60,12 @@ class AppState:
 
 def run_stream(state: AppState) -> None:
     try:
-        import OpenMuse
-        from mne_lsl.lsl import StreamInlet, resolve_streams
+        import bleak
+        import numpy as np
+        from mne_lsl.lsl import StreamInfo, StreamOutlet, local_clock
+        from OpenMuse.decode import make_timestamps, parse_message
+        from OpenMuse.muse import MuseS
+        from OpenMuse.utils import get_utc_timestamp
     except ImportError as exc:
         with state.lock:
             state.status, state.message = "error", f"Install OpenMuse and mne-lsl: {exc}"
@@ -72,76 +75,103 @@ def run_stream(state: AppState) -> None:
         address = state.address
         state.status = "connecting"
 
-    # OpenMuse owns the BLE connection and publishes decoded LSL streams.
-    publisher = threading.Thread(
-        target=OpenMuse.stream,
-        kwargs={"address": address, "preset": "p1041", "sensors": ["EEG", "ACCGYRO"], "verbose": True},
-        daemon=True,
-    )
-    publisher.start()
+    def outlet(name: str, stream_type: str, channels: list[str], rate: float):
+        info = StreamInfo(
+            name=f"Muse-{name} ({address})",
+            stype=stream_type,
+            n_channels=len(channels),
+            sfreq=rate,
+            dtype="float32",
+            source_id=f"{address}_{name.lower()}",
+        )
+        nodes = info.desc.append_child("channels")
+        for channel in channels:
+            nodes.append_child("channel").append_child_value("label", channel)
+        return StreamOutlet(info)
 
-    deadline = time.monotonic() + 20
-    eeg_info = imu_info = None
-    address_key = address.lower().replace(":", "")
-    while time.monotonic() < deadline and (eeg_info is None or imu_info is None):
-        if eeg_info is None:
-            found = resolve_streams(timeout=0.5, stype="EEG", minimum=1)
-            eeg_info = next((x for x in found if address_key in x.source_id.lower().replace(":", "")), None)
-            if eeg_info is None and len(found) == 1:
-                eeg_info = found[0]
-        if imu_info is None:
-            found = resolve_streams(timeout=0.5, stype="ACCGYRO", minimum=1)
-            imu_info = next((x for x in found if address_key in x.source_id.lower().replace(":", "")), None)
-            if imu_info is None and len(found) == 1:
-                imu_info = found[0]
+    eeg_outlet = outlet("EEG", "EEG", EEG_CHANNELS, 256.0)
+    imu_outlet = outlet("ACCGYRO", "ACCGYRO", IMU_CHANNELS, 52.0)
+    clocks = {
+        "EEG": [None, 0, 0, 0],
+        "ACCGYRO": [None, 0, 0, 0],
+    }
 
-    if eeg_info is None or imu_info is None:
-        with state.lock:
-            state.status, state.message = "error", "Timed out waiting for EEG/ACCGYRO LSL streams"
-        return
+    def receive(_sender, payload: bytearray) -> None:
+        message = f"{get_utc_timestamp()}\tdata\t{payload.hex()}"
+        try:
+            packets = parse_message(message)
+        except Exception as exc:
+            with state.lock:
+                state.message = f"Packet decode error: {exc}"
+            return
 
-    eeg_inlet, imu_inlet = StreamInlet(eeg_info), StreamInlet(imu_info)
-    eeg_inlet.open_stream()
-    imu_inlet.open_stream()
-    with state.lock:
-        state.eeg_inlet, state.imu_inlet = eeg_inlet, imu_inlet
-        state.status, state.message = "connected", "Connected; press Start to capture"
+        for kind, channels, target, lsl_out, rate in (
+            ("EEG", EEG_CHANNELS, state.eeg, eeg_outlet, 256.0),
+            ("ACCGYRO", IMU_CHANNELS, state.imu, imu_outlet, 52.0),
+        ):
+            packet_list = packets.get(kind, [])
+            if not packet_list:
+                continue
+            try:
+                array, *clocks[kind] = make_timestamps(packet_list, *clocks[kind])
+            except Exception as exc:
+                with state.lock:
+                    state.message = f"{kind} timestamp error: {exc}"
+                continue
+            if array.size == 0 or array.shape[1] != len(channels) + 1:
+                continue
 
-    while True:
-        with state.lock:
-            if state.status == "disconnected":
-                break
-            capture = state.recording
-        eeg, et = eeg_inlet.pull_chunk(timeout=0.05, max_samples=256)
-        imu, it = imu_inlet.pull_chunk(timeout=0.0, max_samples=128)
-        with state.lock:
-            for row, ts in zip(eeg, et):
-                values = [float(x) for x in row]
-                state.eeg.append([float(ts), *values])
-                if capture and state.eeg_writer:
-                    state.eeg_writer.writerow([float(ts), *values])
-            for row, ts in zip(imu, it):
-                values = [float(x) for x in row]
-                state.imu.append([float(ts), *values])
-                if capture and state.imu_writer:
-                    state.imu_writer.writerow([float(ts), *values])
-            if capture:
-                if state.eeg_file:
-                    state.eeg_file.flush()
-                if state.imu_file:
-                    state.imu_file.flush()
+            samples = np.asarray(array[:, 1:], dtype=np.float32)
+            now = local_clock()
+            lsl_times = now - np.arange(len(samples) - 1, -1, -1) / rate
+            lsl_out.push_chunk(samples, timestamp=lsl_times, pushThrough=True)
+            with state.lock:
+                if not state.recording:
+                    continue
+                writer = state.eeg_writer if kind == "EEG" else state.imu_writer
+                for values, ts in zip(samples, lsl_times):
+                    row = [float(ts), *[float(x) for x in values]]
+                    target.append(row)
+                    if writer:
+                        writer.writerow(row)
+                output = state.eeg_file if kind == "EEG" else state.imu_file
+                if output:
+                    output.flush()
 
-    eeg_inlet.close_stream()
-    imu_inlet.close_stream()
+    async def connect() -> None:
+        try:
+            async with bleak.BleakClient(address, timeout=15.0) as client:
+                callbacks = {uuid: receive for uuid in MuseS.DATA_CHARACTERISTICS}
+                await MuseS.connect_and_initialize(client, "p1041", callbacks, verbose=True)
+                with state.lock:
+                    state.status = "connected"
+                    state.message = "Connected; press Start to capture"
+                while not state.stop_event.is_set() and client.is_connected:
+                    await asyncio.sleep(0.1)
+                await MuseS.stop_streaming(client)
+                with state.lock:
+                    if state.status != "error":
+                        state.status = "disconnected"
+                        state.message = "Muse disconnected"
+                        state.recording = False
+                        state.stop_files()
+        except Exception as exc:
+            with state.lock:
+                state.status = "error"
+                state.message = f"Connection failed: {exc}"
+                state.recording = False
+                state.stop_files()
+
+    asyncio.run(connect())
 
 
 HTML = r"""<!doctype html>
 <html><head><meta charset="utf-8"><title>OpenMuse dashboard</title>
 <style>body{font:14px system-ui;margin:20px;background:#10151d;color:#eee}button{padding:8px 14px;margin:3px}input{padding:7px;background:#222;color:#eee;border:1px solid #555}.panel{background:#18212c;padding:14px;margin:10px 0;border-radius:8px}label{margin:4px 8px 4px 0;display:inline-block}canvas{width:100%;height:300px;background:#0b1016;border:1px solid #374554}.muted{color:#9fb0c0}#status{font-weight:bold}</style></head>
 <body><h1>OpenMuse EEG / AUX dashboard</h1>
-<div class="panel"><input id="address" placeholder="Muse Bluetooth address" size="25"><button onclick="findMuse()">Find</button><button onclick="connectMuse()">Connect</button><button onclick="startCapture()">Start</button><button onclick="stopCapture()">Stop</button><span id="status">disconnected</span><p id="message" class="muted"></p></div>
-<div class="panel"><b>EEG / AUX channels</b><div id="eegChecks"></div><canvas id="eegPlot"></canvas></div>
-<div class="panel"><b>Accelerometer / gyroscope channels</b><div id="imuChecks"></div><canvas id="imuPlot"></canvas></div>
+<div class="panel"><input id="address" placeholder="Muse Bluetooth address" size="25"><button id="findButton" onclick="findMuse()">Find</button><button id="connectButton" onclick="connectMuse()">Connect</button><button id="startButton" onclick="startCapture()">Start</button><button id="stopButton" onclick="stopCapture()">Stop</button><span id="status">disconnected</span><p id="message" class="muted"></p></div>
+<div class="panel"><b>EEG / AUX channels</b><div id="eegChecks"></div><div id="eegValues" class="muted">No samples received</div><canvas id="eegPlot"></canvas></div>
+<div class="panel"><b>Accelerometer / gyroscope channels</b><div id="imuChecks"></div><div id="imuValues" class="muted">No samples received</div><canvas id="imuPlot"></canvas></div>
 <p class="muted">Decoded CSV files are written to the server output directory while Capture is running.</p>
 <script>
 const EEG=["EEG_TP9","EEG_AF7","EEG_AF8","EEG_TP10","AUX_1","AUX_2","AUX_3","AUX_4"], IMU=["ACC_X","ACC_Y","ACC_Z","GYRO_X","GYRO_Y","GYRO_Z"];
@@ -153,7 +183,9 @@ async function connectMuse(){setMessage('Connecting...');try{let x=await api('/a
 async function startCapture(){setMessage('Starting capture...');try{let x=await api('/api/start',{});setMessage(x.message||'')}catch(e){setMessage('Start failed: '+e)}}
 async function stopCapture(){setMessage('Stopping capture...');try{let x=await api('/api/stop',{});setMessage(x.message||'')}catch(e){setMessage('Stop failed: '+e)}}
 function plot(id,data,names,group){let c=document.getElementById(id),ctx=c.getContext('2d'),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio;ctx.clearRect(0,0,w,h);if(!data.length)return;let active=names.map((_,i)=>document.getElementById(group+i).checked),t=data.map(x=>x[0]),t0=t[t.length-1],xs=t.map(x=>(x-t0)*w/5),vals=names.map((_,i)=>data.map(x=>x[i+1]));let lo=Infinity,hi=-Infinity;vals.forEach((v,i)=>{if(active[i])v.forEach(x=>{lo=Math.min(lo,x);hi=Math.max(hi,x)})});if(!isFinite(lo))return;if(hi==lo){hi++;lo--}ctx.font='12px system-ui';names.forEach((n,i)=>{if(!active[i])return;ctx.beginPath();vals[i].forEach((v,k)=>{let y=h-(v-lo)/(hi-lo)*h; k?ctx.lineTo(xs[k]+w,y):ctx.moveTo(xs[k]+w,y)});ctx.strokeStyle=`hsl(${i*360/names.length},80%,65%)`;ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.fillText(n,8,16+i*15)});}
-let latest={eeg:[],imu:[]};function draw(){plot('eegPlot',latest.eeg,EEG,'eeg');plot('imuPlot',latest.imu,IMU,'imu')};async function poll(){let x=await api('/api/data');latest=x;document.getElementById('status').textContent=x.status+(x.recording?' / capturing':'');if(x.message)document.getElementById('message').textContent=x.message;draw()}setInterval(poll,200);window.onresize=draw;poll();
+let latest={eeg:[],imu:[]};function draw(){plot('eegPlot',latest.eeg,EEG,'eeg');plot('imuPlot',latest.imu,IMU,'imu')}
+function values(id,names,rows){if(!rows.length){document.getElementById(id).textContent='No samples received';return}let row=rows[rows.length-1];document.getElementById(id).textContent=names.map((n,i)=>`${n}: ${Number(row[i+1]).toFixed(3)}`).join('  |  ')}
+async function poll(){try{let x=await api('/api/data');latest=x;document.getElementById('status').textContent=x.status+(x.recording?' / capturing':'');document.getElementById('startButton').disabled=x.status!=='connected'||x.recording;document.getElementById('stopButton').disabled=!x.recording;if(x.message)setMessage(x.message);values('eegValues',EEG,x.eeg);values('imuValues',IMU,x.imu);draw()}catch(e){setMessage('Dashboard update failed: '+e)}}setInterval(poll,200);window.onresize=draw;poll();
 </script></body></html>"""
 
 
@@ -195,15 +227,22 @@ def make_handler(state: AppState):
                 except Exception as exc:
                     self.send_json({"devices": [], "message": f"Discovery failed: {exc}"}, 500)
             elif path == "/api/connect":
+                address = str(data.get("address", "")).strip()
+                if not address:
+                    self.send_json({"message": "Choose a Muse device or enter its address"}, 400)
+                    return
                 with state.lock:
                     if state.status in ("connecting", "connected"):
                         self.send_json({"message": "Already connected"}); return
-                    state.address, state.status = data.get("address", ""), "connecting"
+                    state.address, state.status = address, "connecting"
+                    state.stop_event.clear()
                     state.stream_thread = threading.Thread(target=run_stream, args=(state,), daemon=True); state.stream_thread.start()
                 self.send_json({"message": "Connecting..."})
             elif path == "/api/start":
                 with state.lock:
                     if state.status != "connected": self.send_json({"message": "Connect to a Muse first"}, 409); return
+                    if state.recording: self.send_json({"message": "Capture is already running"}); return
+                    state.eeg.clear(); state.imu.clear()
                     state.start_files(); state.recording = True; state.message = "Capturing decoded data"
                 self.send_json({"message": "Capture started"})
             elif path == "/api/stop":
