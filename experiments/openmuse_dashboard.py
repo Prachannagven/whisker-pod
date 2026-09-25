@@ -9,9 +9,10 @@ saves decoded CSV files only while Capture is running.
 from __future__ import annotations
 
 import argparse
-import asyncio
 import csv
 import json
+import shutil
+import subprocess
 import threading
 import time
 from collections import deque
@@ -33,6 +34,7 @@ class AppState:
         self.message = ""
         self.recording = False
         self.stream_thread: threading.Thread | None = None
+        self.process: subprocess.Popen | None = None
         self.stop_event = threading.Event()
         self.eeg_file = None
         self.imu_file = None
@@ -48,8 +50,8 @@ class AppState:
         self.imu_file = (self.output_dir / f"muse_accgyro_{stamp}.csv").open("w", newline="", encoding="utf-8")
         self.eeg_writer = csv.writer(self.eeg_file)
         self.imu_writer = csv.writer(self.imu_file)
-        self.eeg_writer.writerow(["unix_time", *EEG_CHANNELS])
-        self.imu_writer.writerow(["unix_time", *IMU_CHANNELS])
+        self.eeg_writer.writerow(["lsl_time", *EEG_CHANNELS])
+        self.imu_writer.writerow(["lsl_time", *IMU_CHANNELS])
 
     def stop_files(self) -> None:
         for f in (self.eeg_file, self.imu_file):
@@ -60,113 +62,118 @@ class AppState:
 
 def run_stream(state: AppState) -> None:
     try:
-        import bleak
-        import numpy as np
-        from OpenMuse.decode import make_timestamps, parse_message
-        from OpenMuse.muse import MuseS
-        from OpenMuse.utils import get_utc_timestamp
+        from mne_lsl.lsl import StreamInlet, resolve_streams
     except ImportError as exc:
         with state.lock:
-            state.status, state.message = "error", f"Install OpenMuse: {exc}"
+            state.status, state.message = "error", f"Install OpenMuse and mne-lsl: {exc}"
         return
 
     with state.lock:
         address = state.address
         state.status = "connecting"
+        state.message = "Starting OpenMuse stream..."
 
-    clocks = {
-        "EEG": [None, 0, 0, 0],
-        "ACCGYRO": [None, 0, 0, 0],
-    }
+    executable = shutil.which("OpenMuse")
+    if not executable:
+        with state.lock:
+            state.status = "error"
+            state.message = "OpenMuse executable was not found in PATH"
+        return
 
-    def receive(_sender, payload: bytearray) -> None:
-        message = f"{get_utc_timestamp()}\tdata\t{payload.hex()}"
-        try:
-            packets = parse_message(message)
-        except Exception as exc:
-            with state.lock:
-                state.message = f"Packet decode error: {exc}"
-            return
+    inlets = []
+    process = None
+    try:
+        # This deliberately uses the same acquisition path as the working
+        # `OpenMuse stream` command. The dashboard only consumes its LSL output.
+        process = subprocess.Popen(
+            [executable, "stream", "--address", address, "--preset", "p1041",
+             "--sensors", "EEG", "ACCGYRO"],
+        )
+        with state.lock:
+            state.process = process
+            state.message = "OpenMuse started; waiting for EEG and ACC/GYRO LSL streams..."
 
-        for kind, channels, target, rate in (
-            ("EEG", EEG_CHANNELS, state.eeg, 256.0),
-            ("ACCGYRO", IMU_CHANNELS, state.imu, 52.0),
-        ):
-            packet_list = packets.get(kind, [])
-            if not packet_list:
-                continue
-            try:
-                array, *clocks[kind] = make_timestamps(packet_list, *clocks[kind])
-            except Exception as exc:
-                with state.lock:
-                    state.message = f"{kind} timestamp error: {exc}"
-                continue
-            if array.size == 0 or array.shape[1] != len(channels) + 1:
-                continue
+        streams = {}
+        deadline = time.monotonic() + 35.0
+        while time.monotonic() < deadline and not state.stop_event.is_set():
+            if process.poll() is not None:
+                raise RuntimeError(f"OpenMuse stream exited with status {process.returncode}")
+            for kind in ("EEG", "ACCGYRO"):
+                if kind not in streams:
+                    found = resolve_streams(timeout=0.5, stype=kind, minimum=1)
+                    if found:
+                        matching = [info for info in found if address.lower() in info.name.lower()]
+                        streams[kind] = (matching or found)[0]
+            if len(streams) == 2:
+                break
+        if len(streams) != 2:
+            missing = ", ".join(k for k in ("EEG", "ACCGYRO") if k not in streams)
+            raise TimeoutError(f"Timed out waiting for LSL stream(s): {missing}")
 
-            samples = np.asarray(array[:, 1:], dtype=np.float32)
-            now = time.time()
-            sample_times = now - np.arange(len(samples) - 1, -1, -1) / rate
-            with state.lock:
-                if not state.recording:
+        eeg_inlet = StreamInlet(streams["EEG"], max_buffered=10)
+        imu_inlet = StreamInlet(streams["ACCGYRO"], max_buffered=10)
+        inlets = [eeg_inlet, imu_inlet]
+        for inlet in inlets:
+            inlet.open_stream(timeout=5.0)
+        with state.lock:
+            state.status = "connected"
+            state.message = "Connected; press Start to capture"
+
+        while not state.stop_event.is_set() and process.poll() is None:
+            received = False
+            for inlet, channels, target, writer_name, file_name in (
+                (eeg_inlet, EEG_CHANNELS, state.eeg, "eeg_writer", "eeg_file"),
+                (imu_inlet, IMU_CHANNELS, state.imu, "imu_writer", "imu_file"),
+            ):
+                samples, timestamps = inlet.pull_chunk(timeout=0.0, max_samples=512)
+                if len(timestamps) == 0:
                     continue
-                writer = state.eeg_writer if kind == "EEG" else state.imu_writer
-                for values, ts in zip(samples, sample_times):
-                    row = [float(ts), *[float(x) for x in values]]
-                    target.append(row)
-                    if writer:
-                        writer.writerow(row)
-                output = state.eeg_file if kind == "EEG" else state.imu_file
-                if output:
-                    output.flush()
-
-    async def connect() -> None:
-        try:
-            async with bleak.BleakClient(address, timeout=15.0) as client:
+                received = True
                 with state.lock:
-                    state.message = "BLE connected; configuring preset p1041..."
+                    if not state.recording:
+                        continue
+                    writer = getattr(state, writer_name)
+                    for values, timestamp in zip(samples, timestamps):
+                        row = [float(timestamp), *[float(value) for value in values[:len(channels)]]]
+                        if len(row) != len(channels) + 1:
+                            continue
+                        target.append(row)
+                        if writer:
+                            writer.writerow(row)
+                    output = getattr(state, file_name)
+                    if output:
+                        output.flush()
+            if not received:
+                time.sleep(0.01)
 
-                # Configure the headset before subscribing to the high-rate data
-                # characteristics. OpenMuse's shared connection helper subscribes
-                # first; on Athena firmware 3.1.19 the resulting callbacks can keep
-                # its post-initialization wait from making progress.
-                try:
-                    await asyncio.wait_for(
-                        MuseS.initialize_device(client, "p1041", verbose=True),
-                        timeout=8.0,
-                    )
-                except TimeoutError:
-                    with state.lock:
-                        state.message = "Preset command timed out; attempting data subscription"
-
-                for uuid in MuseS.DATA_CHARACTERISTICS:
-                    await client.start_notify(uuid, receive)
-                with state.lock:
-                    state.status = "connected"
-                    state.message = "Connected; press Start to capture"
-                print("Muse configured. Live data is ready; press Start in the dashboard.")
-                while not state.stop_event.is_set() and client.is_connected:
-                    await asyncio.sleep(0.1)
-                await MuseS.stop_streaming(client)
-                for uuid in MuseS.DATA_CHARACTERISTICS:
-                    try:
-                        await client.stop_notify(uuid)
-                    except Exception:
-                        pass
-                with state.lock:
-                    if state.status != "error":
-                        state.status = "disconnected"
-                        state.message = "Muse disconnected"
-                        state.recording = False
-                        state.stop_files()
-        except Exception as exc:
-            with state.lock:
-                state.status = "error"
-                state.message = f"Connection failed: {exc}"
+        if not state.stop_event.is_set():
+            raise RuntimeError(f"OpenMuse stream exited with status {process.returncode}")
+    except Exception as exc:
+        with state.lock:
+            state.status = "error"
+            state.message = f"Connection failed: {exc}"
+            state.recording = False
+            state.stop_files()
+    finally:
+        for inlet in inlets:
+            try:
+                inlet.close_stream()
+            except Exception:
+                pass
+        if process and process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+        with state.lock:
+            state.process = None
+            if state.status != "error":
+                state.status = "disconnected"
+                state.message = "Muse disconnected"
                 state.recording = False
                 state.stop_files()
-
-    asyncio.run(connect())
 
 
 HTML = r"""<!doctype html>
@@ -273,6 +280,10 @@ def main() -> None:
     except KeyboardInterrupt:
         pass
     finally:
+        state.stop_event.set()
+        process = state.process
+        if process and process.poll() is None:
+            process.terminate()
         with state.lock:
             state.status = "disconnected"; state.stop_files()
         server.server_close()
