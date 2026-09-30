@@ -74,6 +74,11 @@
           "gap": 0.0,
           "via_gap": 0.0,
           "width": 0.0
+        },
+        {
+          "gap": 0.1,
+          "via_gap": 0.0,
+          "width": 0.1
         }
       ],
       "drc_exclusions": [],
@@ -259,7 +264,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "v2.1"
+      "sch_revision": "v2.2"
     },
     "layer_pairs": [],
     "layer_presets": [
@@ -750,7 +755,7 @@
       "specctra_dsn": "",
       "vrml": ""
     },
-    "page_layout_descr_file": ""
+    "page_layout_descr_file": "kicad-embed://main_template.kicad_wks"
   },
   "schematic": {
     "annotate_start_num": 0,
@@ -870,7 +875,7 @@
         "uuid": "fd299dff-939f-484e-be62-fe04c0686b63"
       }
     ],
-    "used_designators": "J1,CGQ1,U1-21,USB1,LED1-4,R1-28,TP1-11,#PWR1-104,Y1-8,FB1-3,C1-40,D1-2,X1-2",
+    "used_designators": "SW1-2,X1-2,C1-40,FB1-3,Y1-8,#PWR1-104,TP1-11,R1-28,LED1-4,D1-2,U1-21,CGQ1,USB1,J1",
     "variants": []
   },
   "sheets": [
