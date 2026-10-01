@@ -11,7 +11,7 @@
 		(company "Cognition and Neural Dynamics Lab - BITS Pilani")
 		(comment 1 "v2.0 - Rehash of v1.0 with updated microcontroller and USB circuitry")
 		(comment 2 "v2.1 - Added in ambient light sensor, updated IR sensor, updated netclasses")
-		(comment 3 "v2.2 - Updated with header for electrodes, SWD and added boot switch")
+		(comment 3 "v2.2 - Updated with header for electrodes, SWD and added boot switch, I2C2 -> I2C4")
 	)
 	(lib_symbols
 		(symbol "Battery_Management:MCP73871-2CC"
@@ -9709,7 +9709,7 @@
 	)
 	(global_label "MCP_N_PG"
 		(shape input)
-		(at 93.98 138.43 0)
+		(at 93.98 125.73 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9719,7 +9719,7 @@
 		)
 		(uuid "09724f4a-3798-4c90-9848-f427b09cd9d5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 106.7623 138.43 0)
+			(at 106.7623 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9827,9 +9827,9 @@
 			)
 		)
 	)
-	(global_label "I2C2_SCL"
+	(global_label "I2C4_SCL"
 		(shape input)
-		(at 93.98 146.05 0)
+		(at 93.98 135.89 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9839,7 +9839,7 @@
 		)
 		(uuid "289df40e-6955-41df-a0d8-f3952b39a094")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 105.7342 146.05 0)
+			(at 105.7342 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10141,7 +10141,7 @@
 	)
 	(global_label "MCP_STAT1"
 		(shape input)
-		(at 93.98 140.97 0)
+		(at 93.98 120.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10151,7 +10151,7 @@
 		)
 		(uuid "4f816ebf-18bf-485e-ad65-a7d4ffe3d3ab")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 107.367 140.97 0)
+			(at 107.367 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10200,6 +10200,30 @@
 		(uuid "560d70df-6419-4624-8574-66ea85b0b274")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 222.3929 70.485 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "MCP_PROG2"
+		(shape input)
+		(at 93.98 146.05 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5804f8ea-16c2-4153-8af5-489f10186f92")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 108.2742 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10261,7 +10285,7 @@
 	)
 	(global_label "MCP_STAT2"
 		(shape input)
-		(at 93.98 143.51 0)
+		(at 93.98 123.19 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10271,7 +10295,7 @@
 		)
 		(uuid "5e5d7a4f-7994-41be-bbb1-aa7655776c85")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 107.367 143.51 0)
+			(at 107.367 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10309,7 +10333,7 @@
 	)
 	(global_label "IR_OUT"
 		(shape input)
-		(at 93.98 120.65 0)
+		(at 93.98 140.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10319,31 +10343,7 @@
 		)
 		(uuid "6d025f03-7f41-4546-9cfd-5b4dd96d2d17")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 103.4362 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "MCP_PROG2"
-		(shape input)
-		(at 93.98 135.89 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6d45eccc-7e44-4734-a816-10dca122a2d8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 108.2742 135.89 0)
+			(at 103.4362 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10571,7 +10571,7 @@
 			)
 		)
 	)
-	(global_label "I2C2_SDA"
+	(global_label "I2C4_SDA"
 		(shape input)
 		(at 252.095 130.81 0)
 		(fields_autoplaced yes)
@@ -10691,7 +10691,7 @@
 			)
 		)
 	)
-	(global_label "I2C2_SDA"
+	(global_label "I2C4_SCL"
 		(shape input)
 		(at 271.78 104.14 0)
 		(fields_autoplaced yes)
@@ -10703,7 +10703,7 @@
 		)
 		(uuid "a2726e1c-6992-46c5-8616-a22434c7d1dd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 283.5947 104.14 0)
+			(at 283.5342 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10715,9 +10715,9 @@
 			)
 		)
 	)
-	(global_label "I2C2_SDA"
+	(global_label "I2C4_SDA"
 		(shape input)
-		(at 93.98 148.59 0)
+		(at 93.98 138.43 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10727,7 +10727,7 @@
 		)
 		(uuid "a2b3c130-8495-4190-9a56-182032b66158")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 105.7947 148.59 0)
+			(at 105.7947 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10955,7 +10955,7 @@
 			)
 		)
 	)
-	(global_label "I2C2_SCL"
+	(global_label "I2C4_SCL"
 		(shape input)
 		(at 252.095 133.35 0)
 		(fields_autoplaced yes)
@@ -11075,7 +11075,7 @@
 			)
 		)
 	)
-	(global_label "I2C2_SCL"
+	(global_label "I2C4_SDA"
 		(shape input)
 		(at 271.78 106.68 0)
 		(fields_autoplaced yes)
@@ -11087,7 +11087,7 @@
 		)
 		(uuid "f15f3a66-460e-4865-ab5f-1e873e79c5ea")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 283.5342 106.68 0)
+			(at 283.5947 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11112,30 +11112,6 @@
 		(uuid "f40e50a5-ff8f-4dd7-a991-66a9cfeec57c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 104.6456 158.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "SWO"
-		(shape input)
-		(at 93.98 128.27 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "fdcb8c02-b085-40f7-bb6b-9f4b662e7fad")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 100.9566 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11694,7 +11670,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766393"
+		(property "LCSC Part" "C2766299"
 			(at 22.225 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -12172,6 +12148,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" "C53260764"
+			(at 274.955 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "caed0bb1-8189-4bcf-85bb-f0555d32b3b1")
 		)
@@ -12287,6 +12274,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" "C7432760"
+			(at 247.015 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "441ed34e-8650-446b-8845-9907fac2cbab")
 		)
@@ -12358,6 +12356,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 34.29 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C161398"
 			(at 34.29 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -12517,6 +12526,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 244.475 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C76939"
 			(at 244.475 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -12719,6 +12739,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" "C7432760"
+			(at 271.145 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d0e2af9a-be12-49a0-b23f-0bd5e6af97b2")
 		)
@@ -12911,6 +12942,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 254.635 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C76939"
 			(at 254.635 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -13216,7 +13258,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C326976"
+		(property "LCSC Part" "C407787"
 			(at 183.515 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -13340,7 +13382,7 @@
 				)
 			)
 		)
-		(property "Value" "60Ohm @ 100MHz"
+		(property "Value" "600 Ohm @ 100MHz"
 			(at 258.445 50.8 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13416,7 +13458,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C880716"
 			(at 258.445 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -13730,6 +13772,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 264.795 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C76939"
 			(at 264.795 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -14362,6 +14415,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" "C161398"
+			(at 19.05 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "28cf80e2-fa93-4229-8145-c45697b4354a")
 		)
@@ -14433,6 +14497,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 203.2 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C76939"
 			(at 203.2 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -14766,7 +14841,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C15525"
+		(property "LCSC Part" "C53260764"
 			(at 106.68 22.86 0)
 			(hide yes)
 			(show_name no)
@@ -15140,6 +15215,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" "C76939"
+			(at 234.315 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ff221a92-e62f-4a24-ad3e-39908965fede")
 		)
@@ -15245,6 +15331,17 @@
 			)
 		)
 		(property "KLC_S4.1" ""
+			(at 238.125 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C85930"
 			(at 238.125 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -15523,6 +15620,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 276.86 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C76939"
 			(at 276.86 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -16001,6 +16109,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" "C76939"
+			(at 266.7 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "514b67a2-21f9-4ed3-abbd-fd7856db2cad")
 		)
@@ -16093,7 +16212,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C15525"
+		(property "LCSC Part" "C53260764"
 			(at 157.48 22.86 0)
 			(hide yes)
 			(show_name no)
@@ -16207,7 +16326,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766393"
+		(property "LCSC Part" "C850286"
 			(at 249.555 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -16865,7 +16984,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766393"
+		(property "LCSC Part" "C270299"
 			(at 142.875 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -17462,6 +17581,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" "C335106"
+			(at 193.04 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e2955139-c500-4123-a405-c48674351583")
 		)
@@ -18027,7 +18157,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766393"
+		(property "LCSC Part" "C407787"
 			(at 248.92 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -18109,6 +18239,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 153.035 159.385 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C53260764"
 			(at 153.035 159.385 0)
 			(hide yes)
 			(show_name no)
@@ -18336,7 +18477,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766393"
+		(property "LCSC Part" "C850286"
 			(at 244.475 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -18450,7 +18591,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766393"
+		(property "LCSC Part" "C407787"
 			(at 167.64 126.365 0)
 			(hide yes)
 			(show_name no)
@@ -18686,6 +18827,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 238.76 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C76939"
 			(at 238.76 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -19032,7 +19184,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766393"
+		(property "LCSC Part" "C407787"
 			(at 172.72 126.365 0)
 			(hide yes)
 			(show_name no)
@@ -19192,6 +19344,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 175.895 103.505 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C76939"
 			(at 175.895 103.505 0)
 			(hide yes)
 			(show_name no)
@@ -19536,7 +19699,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C270305"
+		(property "LCSC Part" "C407793"
 			(at 200.025 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -19867,7 +20030,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C15525"
+		(property "LCSC Part" "C53260764"
 			(at 166.37 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -20029,6 +20192,17 @@
 			)
 		)
 		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-666"
+			(at 142.24 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C15999"
 			(at 142.24 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -21078,7 +21252,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C15525"
+		(property "LCSC Part" "C53260764"
 			(at 218.44 26.035 0)
 			(hide yes)
 			(show_name no)
@@ -21465,7 +21639,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C15525"
+		(property "LCSC Part" "C53260764"
 			(at 180.34 26.035 0)
 			(hide yes)
 			(show_name no)
@@ -21513,7 +21687,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150k"
+		(property "Value" "100k"
 			(at 201.295 69.215 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21579,7 +21753,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766393"
+		(property "LCSC Part" "C407793"
 			(at 200.025 66.675 0)
 			(hide yes)
 			(show_name no)
@@ -21702,7 +21876,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" ""
+		(property "LCSC Part" "C407787"
 			(at 34.925 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -22712,6 +22886,17 @@
 				)
 			)
 		)
+		(property "LCSC Part" "C2766418"
+			(at 26.035 66.675 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3604f9f3-22c7-449b-9148-73126155535d")
 		)
@@ -22893,7 +23078,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766393"
+		(property "LCSC Part" "C407793"
 			(at 105.41 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -22976,6 +23161,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 43.815 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C76939"
 			(at 43.815 179.07 0)
 			(hide yes)
 			(show_name no)
