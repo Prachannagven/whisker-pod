@@ -7229,16 +7229,6 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 143.51) (xy 139.7 133.985)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33681adc-66e0-4a33-a49a-e0e02b5396a3")
-	)
-	(wire
-		(pts
 			(xy 26.035 69.215) (xy 26.035 76.835)
 		)
 		(stroke
@@ -7546,16 +7536,6 @@
 			(type default)
 		)
 		(uuid "51871734-a505-4a8d-b538-3a9ef4240906")
-	)
-	(wire
-		(pts
-			(xy 139.7 133.985) (xy 142.875 133.985)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "545ed477-7189-4e98-aa27-41843e53219f")
 	)
 	(wire
 		(pts
@@ -7926,6 +7906,16 @@
 			(type default)
 		)
 		(uuid "6c822e6c-1860-4753-8aa3-fbe66d081695")
+	)
+	(wire
+		(pts
+			(xy 141.605 133.985) (xy 142.875 133.985)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74072cf2-badb-474b-bfc1-f6b8d0a63cb7")
 	)
 	(wire
 		(pts
@@ -9709,7 +9699,7 @@
 	)
 	(global_label "MCP_N_PG"
 		(shape input)
-		(at 93.98 125.73 0)
+		(at 93.98 146.05 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9719,7 +9709,7 @@
 		)
 		(uuid "09724f4a-3798-4c90-9848-f427b09cd9d5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 106.7623 125.73 0)
+			(at 106.7623 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10141,7 +10131,7 @@
 	)
 	(global_label "MCP_STAT1"
 		(shape input)
-		(at 93.98 120.65 0)
+		(at 93.98 123.19 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10151,7 +10141,7 @@
 		)
 		(uuid "4f816ebf-18bf-485e-ad65-a7d4ffe3d3ab")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 107.367 120.65 0)
+			(at 107.367 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10211,9 +10201,33 @@
 			)
 		)
 	)
+	(global_label "SPI1_MEM_CS"
+		(shape input)
+		(at 141.605 133.985 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "577ce316-13e2-46e5-9a8e-67876e0a1530")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 125.8595 133.985 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "MCP_PROG2"
 		(shape input)
-		(at 93.98 146.05 0)
+		(at 93.98 148.59 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10223,7 +10237,7 @@
 		)
 		(uuid "5804f8ea-16c2-4153-8af5-489f10186f92")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 108.2742 146.05 0)
+			(at 108.2742 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10285,7 +10299,7 @@
 	)
 	(global_label "MCP_STAT2"
 		(shape input)
-		(at 93.98 123.19 0)
+		(at 93.98 125.73 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10295,7 +10309,7 @@
 		)
 		(uuid "5e5d7a4f-7994-41be-bbb1-aa7655776c85")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 107.367 123.19 0)
+			(at 107.367 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10344,6 +10358,30 @@
 		(uuid "6d025f03-7f41-4546-9cfd-5b4dd96d2d17")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 103.4362 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "SPI1_MEM_CS"
+		(shape input)
+		(at 93.98 120.65 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "76bc2a96-bb03-424b-87f6-00251010ce0e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 109.7255 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11604,7 +11642,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "22"
 			(at 24.13 135.255 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22051,83 +22089,6 @@
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
 					(reference "#PWR061")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 139.7 143.51 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e98523db-210b-4b1e-9018-3c160c8eac68")
-		(property "Reference" "#PWR056"
-			(at 139.7 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 139.7 147.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 139.7 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ab0fce46-0394-4a9f-905a-d623a0939fad")
-		)
-		(instances
-			(project "v2-whisker-pod"
-				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR056")
 					(unit 1)
 				)
 			)
