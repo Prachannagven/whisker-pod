@@ -1,6 +1,20 @@
 (fp_lib_table
-	(version 7)
-	(lib (name "graphics") (type "KiCad") (uri "${KIPRJMOD}/graphics.pretty") (options "") (descr ""))
-	(lib (name "graphics") (type "KiCad") (uri "${KIPRJMOD}/graphics.pretty") (options "") (descr ""))
-	(lib (name "graphics") (type "KiCad") (uri "${KIPRJMOD}/graphics.pretty") (options "") (descr ""))
-)
+  (version 7)
+  (lib
+    (name "graphics")
+    (type "KiCad")
+    (uri "${KIPRJMOD}/graphics.pretty")
+    (options "")
+    (descr ""))
+  (lib
+    (name "routing")
+    (type "KiCad")
+    (uri "${KIPRJMOD}/routing.pretty")
+    (options "")
+    (descr "Board-specific corrected footprints"))
+  (lib
+    (name "whisker-pod")
+    (type "KiCad")
+    (uri "${KIPRJMOD}/whisker-pod-library/whisker-pod.pretty")
+    (options "")
+    (descr "Whisker component footprints")))

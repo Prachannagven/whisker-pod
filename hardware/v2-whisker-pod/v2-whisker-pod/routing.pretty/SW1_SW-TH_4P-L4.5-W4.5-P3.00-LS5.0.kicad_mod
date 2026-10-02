@@ -1,0 +1,131 @@
+(footprint "SW1_SW-TH_4P-L4.5-W4.5-P3.00-LS5.0"
+  (layer "F.Cu")
+  (property "Reference" "SW1"
+    (at 0 -5.5 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "Boot"
+    (at 0 5.5 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Datasheet" "https://www.lcsc.com/datasheet/C42416238.pdf"
+    (at 0 0 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Description" ""
+    (at 0 0 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "LCSC Part" "C42416238"
+    (at 0 0 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+        (thickness 0.15))))
+  (property "Manufacturer" "SHOU HAN(首韩)"
+    (at 0 0 0)
+    (unlocked yes)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "MPN" "SH-4.5X4.5X3.8H-CJ"
+    (at 0 0 0)
+    (unlocked yes)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (units
+    (unit
+      (name "A")
+      (pins "2" "1" "4" "3")))
+  (attr through_hole)
+  (duplicate_pad_numbers_are_jumpers no)
+  (fp_line
+    (start -2.25 -2.25)
+    (end 2.25 -2.25)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start -2.25 2.25)
+    (end -2.25 -2.25)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 2.25 -2.25)
+    (end 2.25 2.25)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 2.25 2.25)
+    (end -2.25 2.25)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_text user "${REFERENCE}"
+    (at 0 0 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (pad "1" thru_hole circle
+    (at -2.5 -1.5)
+    (size 1.6 1.6)
+    (drill 0.999998)
+    (layers "*.Cu" "*.Mask")
+    (remove_unused_layers no))
+  (pad "2" thru_hole circle
+    (at 2.5 -1.5)
+    (size 1.6 1.6)
+    (drill 0.999998)
+    (layers "*.Cu" "*.Mask")
+    (remove_unused_layers no))
+  (pad "3" thru_hole circle
+    (at -2.5 1.5)
+    (size 1.6 1.6)
+    (drill 0.999998)
+    (layers "*.Cu" "*.Mask")
+    (remove_unused_layers no))
+  (pad "4" thru_hole circle
+    (at 2.5 1.5)
+    (size 1.6 1.6)
+    (drill 0.999998)
+    (layers "*.Cu" "*.Mask")
+    (remove_unused_layers no))
+  (embedded_fonts no)
+  (model "${KIPRJMOD}/whisker-pod-library/whisker-pod.3dshapes/SW-TH_4P-L4.5-W4.5-H7.6-P3.00-LS5.0.wrl"
+    (offset
+      (xyz 0 0 0))
+    (scale
+      (xyz 1 1 1))
+    (rotate
+      (xyz 0 0 0))))

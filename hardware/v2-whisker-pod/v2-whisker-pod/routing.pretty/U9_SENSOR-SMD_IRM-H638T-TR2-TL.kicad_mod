@@ -1,0 +1,132 @@
+(footprint "U9_SENSOR-SMD_IRM-H638T-TR2-TL"
+  (layer "F.Cu")
+  (descr "IRM-H638T/TR2")
+  (property "Reference" "U9"
+    (at 0 -5.27 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "IR-SENSOR"
+    (at 0 5.27 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Datasheet" "https://lcsc.com/product-detail/Infrared-Sensors_IRM-H638T-TR2_C91447.html"
+    (at 0 0 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Description" "IRM-H638T/TR2"
+    (at 0 0 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "LCSC Part" "C91447"
+    (at 0 0 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+        (thickness 0.15))))
+  (property "Manufacturer" "EVERLIGHT(亿光)"
+    (at 0 0 180)
+    (unlocked yes)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "MPN" "IRM-H638T/TR2"
+    (at 0 0 180)
+    (unlocked yes)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (units
+    (unit
+      (name "A")
+      (pins "1" "2" "3" "4")))
+  (attr smd)
+  (duplicate_pad_numbers_are_jumpers no)
+  (fp_circle
+    (center 0 -0.76)
+    (end 0.75 -0.76)
+    (stroke
+      (width 1.5)
+      (type solid))
+    (fill no)
+    (layer "Cmts.User"))
+  (fp_line
+    (start 2 2.5)
+    (end -2 2.5)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 2 -2.5)
+    (end 2 2.5)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start -2 2.5)
+    (end -2 -2.5)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start -2 -2.5)
+    (end 2 -2.5)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_text user "${REFERENCE}"
+    (at 0 0 180)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (pad "1" smd rect
+    (at -2.95 -1.27 90)
+    (size 0.9 1.5)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "2" smd rect
+    (at -2.95 1.27 90)
+    (size 0.9 1.5)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "3" smd rect
+    (at 2.95 1.27 90)
+    (size 0.9 1.5)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "4" smd rect
+    (at 2.92 -1.27 90)
+    (size 0.9 1.5)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (embedded_fonts no)
+  (model "${KIPRJMOD}/whisker-pod-library/whisker-pod.3dshapes/SENSOR-SMD_L5.0-W4.0-H4.0-LS7.0-P2.54.wrl"
+    (offset
+      (xyz 0 0 0))
+    (scale
+      (xyz 1 1 1))
+    (rotate
+      (xyz 0 0 90))))

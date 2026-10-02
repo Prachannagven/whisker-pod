@@ -5002,7 +5002,7 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin bidirectional line
 					(at 22.86 -5.08 180)
 					(length 5.08)
 					(name "PB11"
@@ -7209,7 +7209,8 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 171.45) (xy 115.57 179.705)
+			(xy 115.57 171.45)
+			(xy 115.57 173.355)
 		)
 		(stroke
 			(width 0)
@@ -7226,16 +7227,6 @@
 			(type default)
 		)
 		(uuid "3283eee8-7e9b-496f-a771-1e09a5ed7ba6")
-	)
-	(wire
-		(pts
-			(xy 139.7 143.51) (xy 139.7 133.985)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33681adc-66e0-4a33-a49a-e0e02b5396a3")
 	)
 	(wire
 		(pts
@@ -7546,16 +7537,6 @@
 			(type default)
 		)
 		(uuid "51871734-a505-4a8d-b538-3a9ef4240906")
-	)
-	(wire
-		(pts
-			(xy 139.7 133.985) (xy 142.875 133.985)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "545ed477-7189-4e98-aa27-41843e53219f")
 	)
 	(wire
 		(pts
@@ -9059,7 +9040,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 171.45) (xy 104.14 179.705)
+			(xy 104.14 171.45)
+			(xy 104.14 173.355)
 		)
 		(stroke
 			(width 0)
@@ -11604,7 +11586,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "22"
 			(at 24.13 135.255 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11648,7 +11630,7 @@
 				)
 			)
 		)
-		(property "Robu SKU" "R135834"
+		(property "Robu SKU" ""
 			(at 22.225 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -11670,7 +11652,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766299"
+		(property "LCSC Part" "C850018"
 			(at 22.225 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -12798,7 +12780,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "whisker-pod:SW-TH_4P-L4.5-W4.5-P3.00-LS5.0"
+		(property "Footprint" "routing:SW1_SW-TH_4P-L4.5-W4.5-P3.00-LS5.0"
 			(at 36.195 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -14898,7 +14880,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:SENSORS-SMD_VEML6030"
+		(property "Footprint" "routing:U5_SENSORS-SMD_VEML6030"
 			(at 261.62 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -15025,7 +15007,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "routing:TP3_TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 219.71 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -15400,7 +15382,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "whisker-pod:SENSOR-SMD_IRM-H638T-TR2-TL"
+		(property "Footprint" "routing:U9_SENSOR-SMD_IRM-H638T-TR2-TL"
 			(at 135.255 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -16386,7 +16368,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "routing:TP1_TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 210.185 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -16620,7 +16602,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "routing:TP2_TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 215.265 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -17273,7 +17255,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:CRYSTAL-SMD_4P-L1.6-W1.2-BL"
+		(property "Footprint" "routing:Y2_CRYSTAL-SMD_4P-L1.6-W1.2-BL"
 			(at 26.67 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -17641,7 +17623,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "whisker-pod:TYPE-C-SMD_00201-UCAM001-X"
+		(property "Footprint" "routing:U2_TYPE-C-SMD_00201-UCAM001-X"
 			(at 47.625 78.105 0)
 			(hide yes)
 			(show_name no)
@@ -17976,7 +17958,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:MIC-SMD_6P-L3.5-W2.7-P0.90-BL"
+		(property "Footprint" "routing:U4_MIC-SMD_6P-L3.5-W2.7-P0.90-BL"
 			(at 147.955 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -19758,7 +19740,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "whisker-pod:QFN-20_L4.0-W4.0-P0.5-BL-EP"
+		(property "Footprint" "routing:U3_QFN-20_L4.0-W4.0-P0.5-BL-EP"
 			(at 137.795 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -20166,7 +20148,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-666"
+		(property "Footprint" "routing:U10_SOT-666"
 			(at 143.256 192.151 0)
 			(hide yes)
 			(show_name no)
@@ -20352,7 +20334,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
+		(property "Footprint" "routing:TP4_TestPoint_THTPad_1.0x1.0mm_Drill0.5mm"
 			(at 224.155 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -20596,7 +20578,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "whisker-pod:QFN-48_L7.0-W7.0-P0.50-BL-EP5.1"
+		(property "Footprint" "routing:U8_QFN-48_L7.0-W7.0-P0.50-BL-EP5.1"
 			(at 71.12 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -20929,7 +20911,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "routing:TP5_TestPoint_Pad_1.0x1.0mm"
 			(at 177.165 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -21008,7 +20990,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "routing:TP6_TestPoint_Pad_1.0x1.0mm"
 			(at 181.61 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -21085,7 +21067,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:X2SON-4_L1.0-W1.0-P0.65-TL-EP"
+		(property "Footprint" "routing:U1_X2SON-4_L1.0-W1.0-P0.65-TL-EP"
 			(at 199.39 36.195 0)
 			(hide yes)
 			(show_name no)
@@ -21463,7 +21445,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:LGA-8_L6.0-W8.0-P1.27-TL"
+		(property "Footprint" "routing:U6_LGA-8_L6.0-W8.0-P1.27-TL"
 			(at 154.305 142.875 0)
 			(hide yes)
 			(show_name no)
@@ -22057,83 +22039,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 139.7 143.51 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e98523db-210b-4b1e-9018-3c160c8eac68")
-		(property "Reference" "#PWR056"
-			(at 139.7 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 139.7 147.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 139.7 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ab0fce46-0394-4a9f-905a-d623a0939fad")
-		)
-		(instances
-			(project "v2-whisker-pod"
-				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
-					(reference "#PWR056")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:Crystal")
 		(at 109.855 171.45 0)
 		(unit 1)
@@ -22164,7 +22069,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:CRYSTAL-SMD_L1.6-W1.0"
+		(property "Footprint" "routing:Y1_CRYSTAL-SMD_L1.6-W1.0"
 			(at 109.855 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -22331,7 +22236,7 @@
 				)
 			)
 		)
-		(property "Footprint" "whisker-pod:LGA-8_L3.0-W3.0-P0.80_BME688"
+		(property "Footprint" "routing:U7_LGA-8_L3.0-W3.0-P0.80_BME688"
 			(at 233.045 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -22538,7 +22443,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "routing:J1_PinHeader_1x03_P2.54mm_Vertical"
 			(at 238.125 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23299,6 +23204,260 @@
 				Pn8AnRzCFz00o0a+ToGbuklcyHf5QqRlAytAOqDU4Rs6Rtcq0rWSRBHxHfTrqpOAjQ9RBQ==|
 			)
 			(checksum "F844B77739179DAC8F6D0DD045C88F4F")
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 104.14 175.895 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ce628e2a-245b-4b5f-8dc0-fb4ec99b5608")
+		(property "Reference" "C24"
+			(at 106.045 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7p"
+			(at 106.045 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+			(at 104.14 175.895 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 175.895 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 104.14 175.895 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C307407"
+			(at 104.14 175.895 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fd2ac280-d478-4a2d-b999-68fa7496b175")
+		)
+		(pin "2"
+			(uuid "73852fc0-3a38-4694-95f5-a9fd5d160be9")
+		)
+		(instances
+			(project "v2-whisker-pod"
+				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
+					(reference "C24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 104.14 178.435)
+			(xy 104.14 179.705)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4fb9d075-8812-4892-ab27-a7cd257c1ed0")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 115.57 175.895 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "41e59c3f-7b49-4e53-900f-eeb9fccfa8aa")
+		(property "Reference" "C25"
+			(at 117.475 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7p"
+			(at 117.475 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+			(at 115.57 175.895 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 115.57 175.895 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 115.57 175.895 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C307407"
+			(at 115.57 175.895 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f5b5160b-92d4-4dae-b29a-6e5ff8d65731")
+		)
+		(pin "2"
+			(uuid "ebf9fffb-a7d0-4aa9-a337-6537bc532387")
+		)
+		(instances
+			(project "v2-whisker-pod"
+				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
+					(reference "C25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 115.57 178.435)
+			(xy 115.57 179.705)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a955d84d-b801-47c0-b08a-0fbd17d16659")
+	)
+	(global_label "SPI1_MEM_CS"
+		(shape input)
+		(at 142.875 133.985 180)
+		(fields_autoplaced yes)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		(uuid "a9b294e1-9e19-43fe-b123-b51a80a078f9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 142.875 133.985 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "SPI1_MEM_CS"
+		(shape input)
+		(at 93.98 148.59 0)
+		(fields_autoplaced yes)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		(uuid "759ba659-36f9-4037-b53e-2db51b756e4e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 93.98 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 		)
 	)
 )

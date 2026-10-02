@@ -1,0 +1,182 @@
+(footprint "U3_QFN-20_L4.0-W4.0-P0.5-BL-EP"
+  (layer "F.Cu")
+  (property "Reference" "U3"
+    (at 0 -5.908 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "MCP73871-2AA"
+    (at 0 5.908 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Datasheet" "http://www.mouser.com/ds/2/268/22090a-52174.pdf"
+    (at 0 0 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Description" "Single cell, Li-Ion/Li-Po charge management controller, 4.20V, 6h safety timer, 3.1V LBO threshold"
+    (at 0 0 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "LCSC Part" "C511310"
+    (at 0 0 180)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+        (thickness 0.15))))
+  (property ki_fp_filters "QFN*4x4mm*P0.5mm*")
+  (units
+    (unit
+      (name "A")
+      (pins "2" "3" "13" "4" "12" "5" "9" "17" "19" "18" "21" "11" "10" "20" "1" "14" "15" "16" "6" "8" "7")))
+  (attr smd)
+  (duplicate_pad_numbers_are_jumpers no)
+  (fp_circle
+    (center -1 2.3)
+    (end -0.93 2.3)
+    (stroke
+      (width 0.15)
+      (type solid))
+    (fill no)
+    (layer "Cmts.User"))
+  (fp_line
+    (start 2 2)
+    (end -2 2)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 2 -2)
+    (end 2 2)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start -2 2)
+    (end -2 -2)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start -2 -2)
+    (end 2 -2)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_text user "${REFERENCE}"
+    (at 0 0 180)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (pad "1" smd rect
+    (at -1 1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "2" smd rect
+    (at -0.5 1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "3" smd rect
+    (at 0 1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "4" smd rect
+    (at 0.5 1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "5" smd rect
+    (at 1 1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "6" smd rect
+    (at 1.91 1 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "7" smd rect
+    (at 1.91 0.5 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "8" smd rect
+    (at 1.91 0 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "9" smd rect
+    (at 1.91 -0.5 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "10" smd rect
+    (at 1.91 -1 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "11" smd rect
+    (at 1 -1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "12" smd rect
+    (at 0.5 -1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "13" smd rect
+    (at 0 -1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "14" smd rect
+    (at -0.5 -1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "15" smd rect
+    (at -1 -1.91 0)
+    (size 0.28 0.665)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "16" smd rect
+    (at -1.91 -1 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "17" smd rect
+    (at -1.91 -0.5 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "18" smd rect
+    (at -1.91 0 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "19" smd rect
+    (at -1.91 0.5 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "20" smd rect
+    (at -1.91 1 0)
+    (size 0.665 0.28)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "21" smd rect
+    (at 0 0 0)
+    (size 2.7 2.7)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (embedded_fonts no)
+  (model "${KIPRJMOD}/whisker-pod-library/whisker-pod.3dshapes/QFN-20_L4.0-W4.0-H0.8-P0.50.wrl"
+    (offset
+      (xyz 0 0 0))
+    (scale
+      (xyz 1 1 1))
+    (rotate
+      (xyz 0 0 270))))

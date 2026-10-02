@@ -1,0 +1,195 @@
+(footprint "U1_X2SON-4_L1.0-W1.0-P0.65-TL-EP"
+  (layer "F.Cu")
+  (property "Reference" "U1"
+    (at 0 -4.325 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Value" "TLV75533PDQNR"
+    (at 0 4.325 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "Datasheet" "https://www.lcsc.com/datasheet/C2861882.pdf"
+    (at 0 0 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Description" ""
+    (at 0 0 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "LCSC Part" "C2861882"
+    (at 0 0 0)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+        (thickness 0.15))))
+  (property "Manufacturer" "TI(德州仪器)"
+    (at 0 0 0)
+    (unlocked yes)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (property "MPN" "TLV75533PDQNR"
+    (at 0 0 0)
+    (unlocked yes)
+    (layer "F.Fab")
+    (hide yes)
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (units
+    (unit
+      (name "A")
+      (pins "4" "3" "2" "1" "5")))
+  (attr smd)
+  (duplicate_pad_numbers_are_jumpers no)
+  (fp_circle
+    (center -0.63 -0.32)
+    (end -0.58 -0.32)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill no)
+    (layer "Cmts.User"))
+  (fp_line
+    (start -0.5 -0.5)
+    (end 0.5 -0.5)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start -0.5 0.5)
+    (end -0.5 -0.5)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 0.5 -0.5)
+    (end 0.5 0.5)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_line
+    (start 0.5 0.5)
+    (end -0.5 0.5)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd"))
+  (fp_text user "${REFERENCE}"
+    (at 0 0 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15))))
+  (pad "1" smd custom
+    (at -0.43 -0.32)
+    (size 0.005 0.005)
+    (layers "F.Cu" "F.Mask" "F.Paste")
+    (thermal_bridge_angle 90)
+    (options
+      (clearance outline)
+      (anchor circle))
+    (primitives
+      (gr_poly
+        (pts
+          (xy -0.18001 -0.109906)
+          (xy -0.18001 0.110109)
+          (xy 0 0.110109)
+          (xy 0.179984 -0.029896)
+          (xy 0.179984 -0.109906)
+          (xy -0.18001 -0.109906))
+        (width 0.1)
+        (fill yes))))
+  (pad "2" smd custom
+    (at -0.43 0.32)
+    (size 0.005 0.005)
+    (layers "F.Cu" "F.Mask" "F.Paste")
+    (thermal_bridge_angle 90)
+    (options
+      (clearance outline)
+      (anchor circle))
+    (primitives
+      (gr_poly
+        (pts
+          (xy -0.18001 0.109957)
+          (xy -0.18001 -0.110058)
+          (xy 0 -0.110058)
+          (xy 0.179984 0.029947)
+          (xy 0.179984 0.109957)
+          (xy -0.18001 0.109957))
+        (width 0.1)
+        (fill yes))))
+  (pad "3" smd custom
+    (at 0.43 0.32)
+    (size 0.005 0.005)
+    (layers "F.Cu" "F.Mask" "F.Paste")
+    (thermal_bridge_angle 90)
+    (options
+      (clearance outline)
+      (anchor circle))
+    (primitives
+      (gr_poly
+        (pts
+          (xy 0.179908 0.109957)
+          (xy 0.179908 -0.110058)
+          (xy -0.000102 -0.110058)
+          (xy -0.180086 0.029947)
+          (xy -0.180086 0.109957)
+          (xy 0.179908 0.109957))
+        (width 0.1)
+        (fill yes))))
+  (pad "4" smd custom
+    (at 0.43 -0.32)
+    (size 0.005 0.005)
+    (layers "F.Cu" "F.Mask" "F.Paste")
+    (thermal_bridge_angle 90)
+    (options
+      (clearance outline)
+      (anchor circle))
+    (primitives
+      (gr_poly
+        (pts
+          (xy 0.179934 -0.109906)
+          (xy 0.179934 0.110109)
+          (xy -0.000076 0.110109)
+          (xy -0.180061 -0.029896)
+          (xy -0.180061 -0.109906)
+          (xy 0.179934 -0.109906))
+        (width 0.1)
+        (fill yes))))
+  (pad "5" smd rect
+    (at 0 0 45)
+    (size 0.48 0.48)
+    (layers "F.Cu" "F.Mask" "F.Paste"))
+  (embedded_fonts no)
+  (model "${KIPRJMOD}/whisker-pod-library/whisker-pod.3dshapes/X2SON-4_L1.0-W1.0-H0.4-P0.65-TL-EPSLDPRT.wrl"
+    (offset
+      (xyz 0 0 0))
+    (scale
+      (xyz 1 1 1))
+    (rotate
+      (xyz 0 0 270))))
