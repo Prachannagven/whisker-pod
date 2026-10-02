@@ -1,3 +1,15 @@
+# NOTE
+This branch was only for the testing of GPT 6 Astra Medium on PCB routing and schematic bringup. It is bad at it.
+
+Failings:
+- Bad USB routing
+- Routing on inner layer
+- No power plane
+
+Just like - don't use it.
+
+Thanks
+Bai
 # Title of the project
 
 Documentation is **the most important** part of any scientific project. Please read the instructions here carefully and follow them. This will ensure:
