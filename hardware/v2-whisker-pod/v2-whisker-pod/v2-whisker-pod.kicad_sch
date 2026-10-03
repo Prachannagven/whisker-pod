@@ -6718,8 +6718,44 @@
 		(uuid "fecfd78b-c0c8-4abf-b24c-066ed35cae27")
 	)
 	(no_connect
+		(at 93.98 133.35)
+		(uuid "0b1391a1-9f98-477f-8954-f13edf0d39e0")
+	)
+	(no_connect
+		(at 48.26 125.73)
+		(uuid "0d1d005c-d865-418c-88fb-315a5052305d")
+	)
+	(no_connect
 		(at 165.735 128.905)
 		(uuid "14f2cde6-9764-45d3-97f7-f9fe3a402804")
+	)
+	(no_connect
+		(at 48.26 123.19)
+		(uuid "20e6d70f-5a53-44b5-ade9-4e8ff706fdca")
+	)
+	(no_connect
+		(at 48.26 143.51)
+		(uuid "37448e28-d444-429e-9f3d-671c66373c58")
+	)
+	(no_connect
+		(at 93.98 143.51)
+		(uuid "4f4beaca-a55c-4b70-94c6-fea8b528fef4")
+	)
+	(no_connect
+		(at 48.26 120.65)
+		(uuid "7e5f2d72-73c1-45cf-bed5-12c37a83ca96")
+	)
+	(no_connect
+		(at 93.98 128.27)
+		(uuid "82ac10ed-e2f7-4b96-a73a-ee9a9bbc06d7")
+	)
+	(no_connect
+		(at 48.26 146.05)
+		(uuid "94b8a66e-6147-4f85-819d-8185451aada6")
+	)
+	(no_connect
+		(at 48.26 158.75)
+		(uuid "96533f3b-3d2c-496b-9c35-e6a15f0a2748")
 	)
 	(no_connect
 		(at 142.875 128.905)
@@ -6730,12 +6766,28 @@
 		(uuid "ad6a604a-107d-433a-b822-e6e6d26002e3")
 	)
 	(no_connect
+		(at 48.26 140.97)
+		(uuid "af204dd3-417d-414b-9bbb-08ada3c33276")
+	)
+	(no_connect
 		(at 31.115 40.005)
 		(uuid "b31becab-e156-4fd7-a187-37d332dbd385")
 	)
 	(no_connect
 		(at 31.115 59.055)
 		(uuid "b4a470a6-c535-48a5-9032-219d23120b96")
+	)
+	(no_connect
+		(at 93.98 130.81)
+		(uuid "b7afc5c8-2379-44e0-bf4a-6d998338b32b")
+	)
+	(no_connect
+		(at 93.98 171.45)
+		(uuid "c21c5234-bf20-412e-88d0-fb564d698ef1")
+	)
+	(no_connect
+		(at 93.98 156.21)
+		(uuid "de06ddad-4342-46ae-bec6-c59925629d01")
 	)
 	(wire
 		(pts
@@ -11708,7 +11760,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C2766299"
+		(property "LCSC Part" "C850018"
 			(at 22.225 133.35 0)
 			(hide yes)
 			(show_name no)
