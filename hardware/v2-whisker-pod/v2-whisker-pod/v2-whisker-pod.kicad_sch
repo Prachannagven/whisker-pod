@@ -3565,6 +3565,171 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "whisker-pod:B2B-XH-A"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "CN"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "B2B-XH-A"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "whisker-pod:CONN-TH_B2B-XH-A-LF-SN"
+				(at 0 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://lcsc.com/product-detail/XH-Connectors_JST_B2B-XH-A-LF-SN_XHsocket-1-2P-pitch2-5mm_C158012.html"
+				(at 0 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "JST"
+				(at 0 -13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "B2B-XH-A(LF)(SN)"
+				(at 0 -16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC Part" "C158012"
+				(at 0 -19.05 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Wire To Board / Wire To Wire Connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "B2B-XH-A_0_1"
+				(rectangle
+					(start -3.81 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(circle
+					(center -2.54 2.54)
+					(radius 0.38)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin unspecified line
+					(at -6.35 1.27 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at -6.35 -1.27 0)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "whisker-pod:BME688_C3664478"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -6555,6 +6720,12 @@
 		(uuid "420b108a-3f02-4f14-b86a-a9107760502e")
 	)
 	(junction
+		(at 174.625 46.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "43f02203-2bc4-4551-a675-de9024517e9a")
+	)
+	(junction
 		(at 50.165 71.755)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6795,6 +6966,12 @@
 		(uuid "e692e6d5-67fc-4408-83a2-a80f06a8ade3")
 	)
 	(junction
+		(at 172.085 46.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "eced539a-981b-458f-9941-6d24a75c6b90")
+	)
+	(junction
 		(at 109.855 179.705)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6921,6 +7098,16 @@
 			(type default)
 		)
 		(uuid "02f51377-0bef-4db8-923d-363ef9dc7aea")
+	)
+	(wire
+		(pts
+			(xy 172.085 43.815) (xy 172.085 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03c248f6-6d70-485a-96ed-6353ee30c3b4")
 	)
 	(wire
 		(pts
@@ -7184,7 +7371,7 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 46.99) (xy 176.53 67.31)
+			(xy 174.625 46.99) (xy 174.625 67.31)
 		)
 		(stroke
 			(width 0)
@@ -7231,6 +7418,16 @@
 			(type default)
 		)
 		(uuid "1d3c80cf-5be1-498f-a401-8d1fdc81d763")
+	)
+	(wire
+		(pts
+			(xy 174.625 43.815) (xy 174.625 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f6b4055-3339-4768-843b-e1ff46bf7984")
 	)
 	(wire
 		(pts
@@ -9684,7 +9881,7 @@
 	)
 	(wire
 		(pts
-			(xy 183.515 62.23) (xy 183.515 68.58)
+			(xy 181.61 62.23) (xy 181.61 68.58)
 		)
 		(stroke
 			(width 0)
@@ -20160,7 +20357,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 176.53 67.31 0)
+		(at 174.625 67.31 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20170,7 +20367,7 @@
 		(dnp no)
 		(uuid "b69a6010-0fa9-4487-acd3-c05e3b052248")
 		(property "Reference" "#PWR069"
-			(at 176.53 73.66 0)
+			(at 174.625 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20181,7 +20378,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 176.53 71.12 0)
+			(at 174.625 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20191,7 +20388,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 176.53 67.31 0)
+			(at 174.625 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20202,7 +20399,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 176.53 67.31 0)
+			(at 174.625 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20213,7 +20410,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 176.53 67.31 0)
+			(at 174.625 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21271,7 +21468,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 172.085 46.99 0)
+		(at 172.085 46.99 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21281,7 +21478,7 @@
 		(dnp no)
 		(uuid "d04e9f2c-0e88-4b4e-87e8-451b3c7eaf3c")
 		(property "Reference" "TP5"
-			(at 170.815 41.91 0)
+			(at 173.355 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21292,7 +21489,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 174.625 44.9579 0)
+			(at 169.545 49.0221 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21304,7 +21501,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_1.0x1.0mm"
-			(at 177.165 46.99 0)
+			(at 167.005 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21315,7 +21512,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 177.165 46.99 0)
+			(at 167.005 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21350,7 +21547,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 176.53 46.99 0)
+		(at 174.625 46.99 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21360,7 +21557,7 @@
 		(dnp no)
 		(uuid "d154b1d7-0db1-41a0-9780-0838c17f5bf3")
 		(property "Reference" "TP6"
-			(at 175.26 41.91 0)
+			(at 179.705 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21371,7 +21568,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 179.07 44.9579 0)
+			(at 176.6571 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21383,7 +21580,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_1.0x1.0mm"
-			(at 181.61 46.99 0)
+			(at 174.625 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21394,7 +21591,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 181.61 46.99 0)
+			(at 174.625 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21405,7 +21602,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 176.53 46.99 0)
+			(at 174.625 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21422,6 +21619,121 @@
 			(project "v2-whisker-pod"
 				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
 					(reference "TP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "whisker-pod:B2B-XH-A")
+		(at 173.355 37.465 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d1729c26-2235-4bce-a495-60178978c008")
+		(property "Reference" "CN1"
+			(at 177.8 34.9249 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "B2B-XH-A"
+			(at 177.8 37.4649 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "whisker-pod:CONN-TH_B2B-XH-A-LF-SN"
+			(at 182.245 37.465 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/XH-Connectors_JST_B2B-XH-A-LF-SN_XHsocket-1-2P-pitch2-5mm_C158012.html"
+			(at 184.785 37.465 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 173.355 37.465 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 187.325 37.465 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B2B-XH-A(LF)(SN)"
+			(at 189.865 37.465 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C158012"
+			(at 192.405 37.465 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5458b058-97dc-4a62-8817-7252c2c148e3")
+		)
+		(pin "2"
+			(uuid "42854717-eea7-4d36-870b-4aedafbce25a")
+		)
+		(instances
+			(project "v2-whisker-pod"
+				(path "/fd299dff-939f-484e-be62-fe04c0686b63"
+					(reference "CN1")
 					(unit 1)
 				)
 			)
