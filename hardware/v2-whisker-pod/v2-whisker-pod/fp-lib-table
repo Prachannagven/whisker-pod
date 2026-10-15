@@ -3,4 +3,5 @@
 	(lib (name "graphics") (type "KiCad") (uri "${KIPRJMOD}/graphics.pretty") (options "") (descr ""))
 	(lib (name "graphics") (type "KiCad") (uri "${KIPRJMOD}/graphics.pretty") (options "") (descr ""))
 	(lib (name "graphics") (type "KiCad") (uri "${KIPRJMOD}/graphics.pretty") (options "") (descr ""))
+	(lib (name "graphics") (type "KiCad") (uri "${KIPRJMOD}/graphics.pretty") (options "") (descr ""))
 )
