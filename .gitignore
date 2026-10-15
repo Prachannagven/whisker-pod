@@ -55,6 +55,7 @@ build/
 *.lck
 *.kicad_prl
 *.autosave
+*_autosave
 
 # Python
 __pycache__
