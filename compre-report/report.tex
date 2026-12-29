@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable,booktabs,array,graphicx,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\newcommand{\done}[1]{\textcolor{teal}{\textbf{Contribution: }}#1}
+\title{Comprehensive Project Report\\Whisker Pod Hardware and Firmware Design\\and penEwise Firmware Engineering}
+\author{Project engineering record}
+\date{4 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+This report consolidates component selection, electrical architecture, schematic development, PCB layout and manufacturing outputs, firmware specifications, and acquisition tools for Whisker Pod. A separate major section covers the implemented penEwise firmware and its host and update interfaces. Completed artifacts are distinguished from proposed behavior and outstanding experimental qualification. The report is based on the local repositories at the date of preparation; the existence of source code, manufacturing files or build products does not by itself demonstrate successful hardware validation.
+\end{abstract}
+\tableofcontents\newpage
+\section{Whisker Pod: hardware, routing and firmware specification}
+
+\subsection{Purpose and completed contributions}
+Whisker Pod is a compact accessory for the Muse S Athena headset. It combines optical synchronization, environmental recording and external electrode connectivity. The pod records an IR event in its own time domain and supplies a marker to the headset acquisition stream. Muse remains the EEG digitizer. Work includes architecture revision, STM32 selection, LCSC procurement research, memory and energy calculations, schematic development, custom CAD libraries, PCB placement/routing, manufacturing exports, and OpenMuse acquisition experiments.
+
+\subsection{Evidence and revision history}
+The repository contains the v1 and v2 planning specifications, a CubeMX configuration in code/code.ioc, KiCad hardware revisions, reference datasheets and experimental Python tools. Git history records revised AUX connector placement, addition of a JST connector, v2.4 outputs and subsequently v2.5 outputs. The latest available v2.5 delivery includes a BOM, pick-and-place CSV, four copper-layer Gerbers, solder-mask/paste/silkscreen files, board outline and separate plated/non-plated drill files. These are concrete manufacturing-preparation artifacts; fabrication, assembly yield and measured performance are not established by them.
+
+\subsection{Architecture evolution and selection rationale}
+The initial STM32L031 approach could not support the required audio interface, memory budget and marker-generation workload. A simpler Cortex-M4F STM32L452CEU6 was selected after excluding the previous TrustZone-based architecture. It provides 512 KiB internal flash, 160 KiB SRAM, DMA, timers, native USB and SAI for I2S audio. Storage uses ordinary SPI carrying SD commands rather than eMMC or a reconfigured QSPI interface. I2S audio and native USB export remain separate from the SPI/I2C storage and sensor restriction.
+
+\subsection{Component selection and procurement}
+All procurement is constrained to LCSC. The following table reproduces the actual v2.5 BOM selection rather than silently substituting parts from the older design specification. Footprints, ordering suffixes and manufacturer drawings must be checked together.
+
+\small\begin{longtable}{p{.12\linewidth}p{.44\linewidth}p{.22\linewidth}}\toprule Reference & Selected value / model & LCSC number \\\midrule\endhead
+Y2 & 24MHz & C1985776\\
+Y1 & 32.768kHz & C276418\\
+U10 & USBLC6-2P6 & C15999\\
+U9 & IR-SENSOR & C91447\\
+U8 & STM32L452CEU6 & C222355\\
+U7 & BME688\_C3664478 & C3664478\\
+U6 & MKDV8GIL-AST & C26159627\\
+U5 & VEML6030 & C132182\\
+U4 & ICS-43434 & C5656610\\
+U3 & MCP73871-2AA & C511310\\
+U2 & 13001-UCAM001-X & C3148220\\
+U1 & TLV75533PDQNR & C2861882\\
+TP5,TP6 & TestPoint & \\
+TP1,TP2,TP3,TP4 & TestPoint & \\
+SW1 & Boot & C42416238\\
+R14 & 100 & C270299\\
+R13 & 22 & C560344 \\
+R9,R10 & 4k7 & C850286\\
+R4,R5 & 15k & C2766393\\
+R3,R7,R11,R12,R15 & 10k & C407787\\
+R2,R6,R8,R16,R17 & 100k & C270298\\
+R1 & 5k1 & C850349\\
+J2 & Conn\_01x05\_Pin & \\
+FB1 & 600 Ohm @ 100MHz & C880716\\
+CN1 & JST-1mm & C131337\\
+C22,C23 & 8p & C161398\\
+C16 & 2.2u & C335106\\
+C12,C13 & 1u & C7432760\\
+C11 & 10n & C85930\\
+C5,C6,C7,C8,C14,C15,C17,C18,C19,C21 & 100n & C76939\\
+C1,C2,C3,C4,C9,C10,C20 & 10u & C53260764\\
+\bottomrule\end{longtable}\normalsize
+\subsection{Specification versus implemented BOM}
+The planning specification proposes TSOP38238, TPS7A2033 in SOT-23-5 and an XKB connector. The v2.5 BOM instead lists an IR-SENSOR footprint corresponding to IRM-H638T with C91447, the regulator and connector shown in the table above, and selected external crystals. These differences require revision reconciliation before relying on the specification as an as-built document. The planning target of 59 by 9 mm and the earlier 32 by 26.5 mm routing iteration are different mechanical baselines; neither is asserted here as the measured v2.5 outline.
+
+\subsection{Power and battery engineering}
+Power architecture was simplified to an MCP73871 charger with USB/battery power-path arbitration and one low-noise 3.3 V LDO. Separate analog filtering serves VDDA without requiring three independent regulators. Design review covered PROG1 charge-current programming, PROG2 USB input-current selection, PROG3 termination current, THERM cell-temperature supervision, open-drain STAT/PG pull-ups, exposed-pad grounding, and battery sensing. A 1S cell reaches 4.2 V and therefore requires an ADC divider. A 15 kohm upper and 10 kohm lower divider yields 1.68 V at 4.2 V and draws 168 microampere continuously. Divider settling, ADC sampling impedance and optional gating belong in the firmware/power budget. LDO dropout prevents maintaining regulated 3.3 V across the entire cell discharge curve.
+
+\subsection{EEG interface and USB docking}
+Three passive electrode paths and one synchronization-marker AUX path were considered. Electrode conductors must remain separate from SWD and ordinary MCU pads. Routing review addressed return-current paths, leakage, protection capacitance, clock coupling and gas-heater/power noise. A dedicated dock routes USB data and power to a computer while excluding proprietary electrode contacts. VDDUSB is supplied by the regulated MCU-compatible rail; VBUS sensing is a separate input. Firmware qualifies attachment, closes logging and enables USB export. Connector contact mapping and allowable Athena AUX levels remain measurement-dependent acceptance gates.
+
+\subsection{IR timestamping and synchronization}
+An integrated demodulating IR receiver replaces a discrete analog photodetector chain. The specification uses 38 kHz bursts, hardware timer edge capture, subsequent frame validation and a marker in the Muse timeline. A hardware capture timestamp avoids software interrupt latency becoming the timestamp. Receiver AGC, irradiance, optical angle, missed frames and headset sampling response still contribute timing uncertainty. The 500 microsecond target and 1 ms maximum pairwise alignment are requirements, not measured achievements. Clock mapping must use repeated anchors and explicitly flag invalid holdover.
+
+\subsection{Audio, environmental sensing and storage sizing}
+The agreed baseline stores mono 32 kHz signed 16-bit PCM for 100 ms every second. Each clip contains 3,200 samples and 6,400 bytes. Average audio storage is 6,400 bytes/s, 23.04 MB/hour and 368.64 MB over 16 hours. Environmental values are acquired once per second with timestamps and validity flags. Headers, diagnostics, integrity fields and reserve increase the planning total to approximately 406 MB. One 8 Gbit managed NAND provides 1 GB decimal, approximately 0.931 GiB, before overhead; it is not a 1 GiB device. Integrated ECC and wear management simplify MCU responsibilities, but SPI initialization, write latency and interruption behavior still require qualification.
+
+\subsection{Clock and passive-component engineering}
+External HF and LF clock choices, crystal load capacitance, oscillator startup and STM32 drive strength were reviewed. The LF crystal datasheet specifies 4 pF effective load for ABS05W. Equal external capacitors obey Cext = 2(CL - Cstray); estimated capacitance per pin must not be confused with effective loading across the crystal. Optional capacitor footprints can remain unpopulated, with the crystal connected between PC14 and PC15. Alternative 7, 9 and 12.5 pF crystals were researched. C0G is appropriate for small timing capacitors; X5R/X7R bulk and bypass capacitors need DC-bias derating. Clock series termination is an additional resistor, not the transmission-line impedance.
+
+\subsection{Schematic review and PCB routing contributions}
+Review identified a 22 kohm SPI-clock resistor that needed 22 ohm, grounded managed-NAND CS requiring GPIO control, and grounded LF crystal signals requiring PC14/PC15 connections. Other cleanup included MCU pin electrical types, intentional no-connect markings, power-source ERC declarations, imported symbols and connector ordering-code consistency. An earlier routing iteration placed 61 footprints on the front of a four-layer 32 by 26.5 mm board, using minimum 0.10 mm traces and 0.45/0.20 mm vias, internal ground and outer fills. Its recorded clean DRC was specific to that iteration and is not claimed for the later v2.5 files. Subsequent repository outputs establish further connector/layout revision and manufacturing export work.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.78\linewidth]{v2.4_3D_PCB_Front.png}\caption{Front view of the archived v2.4 board.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.78\linewidth]{v2.4_3D_PCB_Back.png}\caption{Back view of the archived v2.4 board.}\end{figure}
+\subsection{Firmware specification and scheduling}
+Whisker firmware is specified rather than delivered as a complete embedded application in this checkout: code contains a CubeMX project, not application C sources. Proposed modules are timer capture/clock mapping, SAI DMA and 24-to-16-bit audio packing, nonblocking I2C sensor state machines, append-only SPI storage, battery supervision and dock services. Timing ISRs enqueue minimal event data; they must not perform storage writes. Sensor values distinguish gas resistance from calibrated VOC concentration. Buffer sizing must accommodate storage stalls and preserve audio deadlines; watchdogs and queue high-water diagnostics expose overruns.
+
+\subsection{Persistent records, USB and recovery}
+The design specifies session identifiers, sequence numbers, sample indices, timestamps, record lengths, integrity checks and explicit dropout flags. Session checkpoints and append-only records support power-loss recovery. USB attachment stops new capture scheduling, finishes outstanding work, closes the session and exposes read-only exports with progress/resume and integrity verification. VBUS presence selects dock capability; a host command initiates transfer. Configuration writes are atomic and versioned. Firmware-update staging, image verification and a recoverable internal-flash boot path are proposed requirements.
+
+\subsection{Host acquisition and interactive dashboard}
+experiments/openmuse\_dashboard.py implements a browser interface with discovery, connection, start/stop control, channel selection, rolling EEG/AUX and motion visualization, and decoded CSV storage. The implementation launches the working OpenMuse stream command with preset p1041 and consumes EEG and ACCGYRO through LSL rather than duplicating the BLE startup handshake. CSV artifacts under experiments/data/raw/openmuse document acquisition attempts. Historical connection/start hangs motivated this design; source and captured files alone do not prove every current browser/device combination works. experiments/data\_viewer.py provides a further viewing tool.
+
+\subsection{Verification and remaining work}
+The specification defines power handover, thermal, battery-runtime, sensor-freshness, audio integrity, storage-stall, power-cut, optical timing, EEG interference and dock export tests. The 16-hour energy allocation and approximately 1300 mAh cell are planning estimates. Required remaining evidence includes actual board dimensions and stackup, final BOM/spec reconciliation, fresh ERC/DRC, Athena voltage/contact characterization, receiver timing measurements, microphone lifecycle review, usable battery capacity and complete embedded firmware bring-up.
+
+\newpage\section{penEwise: implemented firmware and software interfaces}
+\subsection{Platform and modular firmware}
+The separate repository at \textasciitilde{}/Documents/pda-penEwise implements firmware for the ANNA-B112 nRF52832 module using Nordic nRF5 SDK 17.1 and S132. Modules include main.c, i2c\_bus, lsm6ds3tr\_c, at42qt2120, gyro\_calibration, motion\_activity, battery\_monitor and ws2812c. Separate module-test programs support LED, RGB, touch and battery bring-up. Unlike Whisker, this repository contains the embedded application sources, linker script, build rules and diagnostic configuration.
+
+\subsection{Acquisition and calibration}
+A shared 400 kHz I2C bus reads the LSM6DS3TR-C IMU and AT42QT2120 touch controller. Motion is converted to mg and mdps. Startup collects 250 stationary gyro samples at 50 Hz over five seconds and subtracts the estimated bias from later samples. Movement restarts the calibration window; documented thresholds are 150 mg acceleration change and 20 dps raw gyro magnitude per axis. Motion notifications pause during calibration. Touch keys 2--5 are enabled, unused keys disabled, and active-low CHANGE drives status updates. Advertising begins even when a sensor fails initialization, preserving a diagnostic connection path.
+
+\subsection{BLE protocol and desktop integration}
+A private GATT service carries a 20-byte little-endian motion sample: uint16 sequence; three int16 acceleration axes; three int32 bias-corrected gyro axes. The default sampling rate is 50 Hz and writable requests span 1--100 Hz. A separate status bitmap carries touch and calibration state. The Python receiver and PyQt6 dashboard discover the device, subscribe to notifications, display numerical/rolling motion data and touch states, change rates and export CSV including raw packet bytes. Sequence fields allow missing samples to be recognized. Only one central connects at a time.
+
+\subsection{Power management and battery telemetry}
+After 60 seconds without motion, firmware performs another stationary calibration before sleep; movement cancels sleep. The IMU wake event is routed to INT1 on P0.27 and the MCU enters System OFF. Wake causes a reset, recalibration and BLE reconnection. Debug builds can expose a one-second sleep countdown. Battery code defines a packed five-byte report with millivolts, percentage, state flags and charger STAT levels. Flags distinguish present, absent, ambiguous, charging, complete and fault; 0xff denotes a nonmeaningful percentage. Board definitions assign STAT1 P0.09, STAT2 P0.04 and battery AIN7/P0.31. The header establishes the interface; it does not establish measured state-of-charge accuracy.
+
+\subsection{Board mapping and diagnostics}
+Board definitions map SDA/SCL to P0.19/P0.24, IMU interrupt to P0.27, touch CHANGE/reset to P0.23/P0.20, RGB data to P0.05 and ordinary status LED to P0.30. RTT diagnostics cover boot, peripheral identity, calibration, BLE connection, rates, touch and sleep. The ordinary LED indicates calibration. Documentation notes that the selected WS2812C-2020 is powered at 1.8 V on the current board despite needing a higher supply; firmware cannot resolve that electrical mismatch.
+
+\subsection{Build, provisioning and secure update design}
+Make-based builds use the Nordic SDK and SWD via probe-rs. A separate ble-dfu-firmware directory provides unbonded Buttonless Secure BLE DFU, signed application packages and a combined factory image containing S132, bootloader, application and settings. Private signing keys remain outside the repository; the device contains the public key. Dual-bank updates are required to preserve the installed application during interrupted upload. Application versions advance for releases. An unbonded central can request DFU mode, while installation still requires a valid signature. These are implemented/documented workflows; no device was erased, flashed or updated while preparing this report.
+
+\subsection{Contribution summary and qualification limits}
+penEwise work covers modular embedded drivers, physical-unit conversion, stationary bias calibration, motion-triggered sleep/wake, custom BLE framing, live desktop acquisition, battery reporting, RTT observability, isolated module tests and signed update packaging. The README and sources establish these engineering contributions. Runtime, calibration accuracy, low-power current, battery estimation and interruption recovery need their own reproducible measurement records rather than inference from build artifacts.
+
+\appendix\section{Evidence register and reproduction}
+\noindent\texttt{\detokenize{docs/planning-docs/whisker_pod_spec_v1.md}}\par
+\noindent\texttt{\detokenize{docs/planning-docs/whisker_pod_spec_v2.md}}\par
+\noindent\texttt{\detokenize{docs/planning-docs/hardware_spec.md}}\par
+\noindent\texttt{\detokenize{code/code.ioc}}\par
+\noindent\texttt{\detokenize{experiments/openmuse_dashboard.py}}\par
+\noindent\texttt{\detokenize{experiments/data_viewer.py}}\par
+\noindent\texttt{\detokenize{hardware/v2-whisker-pod/outputs/v2.5/v2.5_bom.csv}}\par
+\noindent\texttt{\detokenize{hardware/v2-whisker-pod/outputs/v2.5/v2-whisker-pod-all-pos.csv}}\par
+\noindent\texttt{\detokenize{hardware/v2-whisker-pod/outputs/v2.5/v2.5_gerbers.zip}}\par
+\noindent penEwise: \texttt{\detokenize{code/README.md}}\par
+\noindent penEwise: \texttt{\detokenize{code/firmware/main.c}}\par
+\noindent penEwise: \texttt{\detokenize{code/firmware/board.h}}\par
+\noindent penEwise: \texttt{\detokenize{code/firmware/battery_monitor.h}}\par
+\noindent penEwise: \texttt{\detokenize{code/software/README.md}}\par
+\noindent penEwise: \texttt{\detokenize{code/ble-dfu-firmware}}\par
+Whisker snapshot: 5e52ff7f74af2993c329827b2e57f7ba5f74bb8b\par
+This report synthesizes local engineering evidence and prior design decisions. Inventory and prices are not refreshed procurement quotations. Existing engineering files were not modified by report preparation.
+\end{document}
